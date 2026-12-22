@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ExamPro | Online Examination System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">🎓 Exam<span>Pro</span></div>
+    <button id="themeBtn" class="theme-btn" type="button">🌙</button>
+</header>
+
+<main class="container">
+
+    <!-- Registration -->
+    <section id="registration" class="panel">
+        <div class="welcome">
+            <div class="welcome-icon">📚</div>
+            <h1>Online Examination System</h1>
+            <p>Test your knowledge with ExamPro</p>
+        </div>
+
+        <form id="registrationForm">
+            <label for="studentName">Student Name</label>
+            <input id="studentName" type="text"
+                   placeholder="Enter your full name"
+                   maxlength="60" required>
+
+            <label for="rollNumber">Roll Number</label>
+            <input id="rollNumber" type="text"
+                   placeholder="Enter roll number"
+                   maxlength="30" required>
+
+            <label for="subject">Select Subject</label>
+            <select id="subject" required>
+                <option value="">Choose a subject</option>
+                <option value="HTML">HTML</option>
+                <option value="CSS">CSS</option>
+                <option value="JavaScript">JavaScript</option>
+                <option value="DSA">DSA</option>
+            </select>
+
+            <div class="exam-info">
+                <p>📝 Questions: 5</p>
+                <p>⏱️ Duration: 5 Minutes</p>
+                <p>✅ Marks: 1 per correct answer</p>
+                <p>❌ No negative marking</p>
+            </div>
+
+            <button class="btn primary" type="submit">
+                Start Examination →
+            </button>
+        </form>
+    </section>
+
+    <!-- Examination -->
+    <section id="exam" class="panel hidden">
+        <div class="exam-top">
+            <div>
+                <h2 id="examTitle">Examination</h2>
+                <p id="studentInfo"></p>
+            </div>
+
+            <div class="timer" id="timer" aria-live="off">
+                05:00
+            </div>
+        </div>
+
+        <div class="progress-top">
+            <span id="questionCounter">Question 1 of 5</span>
+            <span id="progressText">0% Answered</span>
+        </div>
+
+        <div class="progress-track">
+            <div id="progressBar"></div>
+        </div>
+
+        <div class="exam-layout">
+
+            <!-- Question Area -->
+            <div class="question-box">
+                <span class="question-label">Multiple Choice Question</span>
+
+                <h3 id="questionText"></h3>
+
+                <div id="optionsContainer" class="options"></div>
+
+                <div class="question-actions">
+                    <button id="prevBtn" class="btn outline" type="button">
+                        ← Previous
+                    </button>
+
+                    <button id="reviewBtn" class="btn warning" type="button">
+                        🚩 Mark for Review
+                    </button>
+
+                    <button id="nextBtn" class="btn primary" type="button">
+                        Next →
+                    </button>
+                </div>
+            </div>
+
+            <!-- Question Navigation -->
+            <aside class="navigation-box">
+                <h3>Question Palette</h3>
+
+                <div id="questionPalette" class="question-palette"></div>
+
+                <div class="legend">
+                    <span>✅ Answered</span>
+                    <span>🚩 Review</span>
+                    <span>⬜ Not Answered</span>
+                </div>
+
+                <button id="submitBtn" class="btn danger" type="button">
+                    Submit Examination
+                </button>
+            </aside>
+
+        </div>
+    </section>
+
+    <!-- Result -->
+    <section id="result" class="panel hidden">
+        <div class="result-header">
+            <div class="trophy">🏆</div>
+            <h1>Examination Completed!</h1>
+            <p id="resultStudent"></p>
+        </div>
+
+        <div class="score-circle">
+            <h2 id="scorePercentage">0%</h2>
+            <span>Score</span>
+        </div>
+
+        <h2 id="resultStatus" class="result-status"></h2>
+
+        <div class="result-grid">
+            <div class="result-card">
+                <span>✅</span>
+                <h3 id="correctCount">0</h3>
+                <p>Correct</p>
+            </div>
+
+            <div class="result-card">
+                <span>❌</span>
+                <h3 id="wrongCount">0</h3>
+                <p>Wrong</p>
+            </div>
+
+            <div class="result-card">
+                <span>➖</span>
+                <h3 id="skippedCount">0</h3>
+                <p>Skipped</p>
+            </div>
+
+            <div class="result-card">
+                <span>⭐</span>
+                <h3 id="totalScore">0/5</h3>
+                <p>Marks</p>
+            </div>
+        </div>
+
+        <div class="result-actions">
+            <button id="answerReviewBtn" class="btn outline" type="button">
+                📋 Review Answers
+            </button>
+            <button id="restartBtn" class="btn primary" type="button">
+                🔄 New Examination
+            </button>
+        </div>
+
+        <div id="answerReview" class="answer-review hidden"></div>
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 ExamPro | Designed & Developed by Alok Kumar</p>
+    <p>B.Tech CSE | LNCT, Jabalpur</p>
+    <p>📍 Patna, Bihar, India</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
