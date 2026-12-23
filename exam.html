@@ -1,189 +1,1041 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ExamPro | Online Examination System</title>
-    <link rel="stylesheet" href="style.css">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="ExamPro Advanced Online Examination Management System">
+
+    <meta name="author"
+          content="Alok Kumar">
+
+    <meta name="theme-color"
+          content="#4f46e5">
+
+    <title>
+        ExamPro Advanced | Online Examination System
+    </title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="./style.css">
+
 </head>
+
 <body>
 
+<!-- ==========================================
+     WEBSITE HEADER
+========================================== -->
+
 <header class="header">
-    <div class="logo">🎓 Exam<span>Pro</span></div>
-    <button id="themeBtn" class="theme-btn" type="button">🌙</button>
+
+    <div class="header-container">
+
+        <div class="logo">
+            🎓 Exam<span>Pro</span>
+            <small>ADVANCED</small>
+        </div>
+
+        <nav class="header-nav"
+             aria-label="Main navigation">
+
+            <a href="#registration"
+               class="nav-link active">
+                🏠 Home
+            </a>
+
+            <a href="#features"
+               class="nav-link">
+                ⭐ Features
+            </a>
+
+            <a href="#instructions"
+               class="nav-link">
+                📋 Instructions
+            </a>
+
+        </nav>
+
+        <div class="header-actions">
+
+            <span class="system-status">
+                🟢 System Online
+            </span>
+
+            <button
+                id="themeBtn"
+                class="theme-btn"
+                type="button"
+                aria-label="Toggle dark mode">
+                🌙
+            </button>
+
+        </div>
+
+    </div>
+
 </header>
+
+
+<!-- ==========================================
+     WELCOME POPUP
+========================================== -->
+
+<div id="welcomePopup"
+     class="welcome-popup">
+
+    <div class="welcome-popup-content"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="welcomeHeading">
+
+        <div class="popup-icon">
+            🎓
+        </div>
+
+        <h1 id="welcomeHeading">
+            Welcome to Alok Website! 🎉
+        </h1>
+
+        <h2>
+            ExamPro Advanced
+        </h2>
+
+        <p>
+            Your Smart Online Examination Platform
+        </p>
+
+        <p class="popup-tagline">
+            Learn • Practice • Test • Achieve
+        </p>
+
+        <div class="popup-features">
+
+            <span>✅ Smart Examination</span>
+
+            <span>⏱️ Live Timer</span>
+
+            <span>📊 Instant Results</span>
+
+            <span>🏆 Performance Analysis</span>
+
+        </div>
+
+        <p class="developer-credit">
+            ✨ Designed & Developed by
+            <strong>Alok Kumar</strong> ✨
+        </p>
+
+        <button
+            id="welcomeStartBtn"
+            class="btn primary"
+            type="button">
+
+            🚀 Let's Get Started
+
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- ==========================================
+     MAIN WEBSITE
+========================================== -->
 
 <main class="container">
 
-    <!-- Registration -->
-    <section id="registration" class="panel">
-        <div class="welcome">
-            <div class="welcome-icon">📚</div>
-            <h1>Online Examination System</h1>
-            <p>Test your knowledge with ExamPro</p>
+
+<!-- ==========================================
+     STUDENT REGISTRATION SECTION
+========================================== -->
+
+<section id="registration"
+         class="panel registration-section">
+
+    <div class="registration-layout">
+
+        <!-- LEFT SIDE -->
+
+        <div class="registration-info">
+
+            <div class="welcome-icon">
+                📚
+            </div>
+
+            <span class="section-badge">
+                ONLINE EXAMINATION PORTAL
+            </span>
+
+            <h1>
+                Welcome to
+                <span>ExamPro Advanced</span>
+            </h1>
+
+            <p>
+                A modern online examination platform
+                designed to test your knowledge,
+                improve your skills and track
+                academic performance.
+            </p>
+
+            <div class="feature-highlights">
+
+                <div class="highlight-item">
+                    <span>📝</span>
+                    <div>
+                        <h3>Smart MCQ Examination</h3>
+                        <p>
+                            Subject-based multiple-choice
+                            questions.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="highlight-item">
+                    <span>⏱️</span>
+                    <div>
+                        <h3>Real-Time Countdown</h3>
+                        <p>
+                            Complete your exam within
+                            the given time.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="highlight-item">
+                    <span>📊</span>
+                    <div>
+                        <h3>Instant Result Analysis</h3>
+                        <p>
+                            View scores, grades and
+                            answer reviews.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="highlight-item">
+                    <span>🏆</span>
+                    <div>
+                        <h3>Performance Tracking</h3>
+                        <p>
+                            Evaluate your knowledge
+                            and improve your performance.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
         </div>
 
-        <form id="registrationForm">
-            <label for="studentName">Student Name</label>
-            <input id="studentName" type="text"
-                   placeholder="Enter your full name"
-                   maxlength="60" required>
 
-            <label for="rollNumber">Roll Number</label>
-            <input id="rollNumber" type="text"
-                   placeholder="Enter roll number"
-                   maxlength="30" required>
+        <!-- RIGHT SIDE REGISTRATION FORM -->
 
-            <label for="subject">Select Subject</label>
-            <select id="subject" required>
-                <option value="">Choose a subject</option>
-                <option value="HTML">HTML</option>
-                <option value="CSS">CSS</option>
-                <option value="JavaScript">JavaScript</option>
-                <option value="DSA">DSA</option>
-            </select>
+        <div class="registration-card">
 
-            <div class="exam-info">
-                <p>📝 Questions: 5</p>
-                <p>⏱️ Duration: 5 Minutes</p>
-                <p>✅ Marks: 1 per correct answer</p>
-                <p>❌ No negative marking</p>
+            <div class="card-heading">
+
+                <div class="card-icon">
+                    👨‍🎓
+                </div>
+
+                <h2>Student Registration</h2>
+
+                <p>
+                    Enter your details to start
+                    the examination.
+                </p>
+
             </div>
 
-            <button class="btn primary" type="submit">
-                Start Examination →
-            </button>
-        </form>
-    </section>
+            <form id="registrationForm">
 
-    <!-- Examination -->
-    <section id="exam" class="panel hidden">
-        <div class="exam-top">
-            <div>
-                <h2 id="examTitle">Examination</h2>
-                <p id="studentInfo"></p>
-            </div>
+                <div class="form-group">
 
-            <div class="timer" id="timer" aria-live="off">
+                    <label for="studentName">
+                        👤 Student Full Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="studentName"
+                        name="studentName"
+                        placeholder="Enter your full name"
+                        maxlength="60"
+                        autocomplete="name"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="rollNumber">
+                        🎫 Roll Number
+                    </label>
+
+                    <input
+                        type="text"
+                        id="rollNumber"
+                        name="rollNumber"
+                        placeholder="Enter your roll number"
+                        maxlength="30"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="subject">
+                        📚 Select Examination Subject
+                    </label>
+
+                    <select id="subject"
+                            name="subject"
+                            required>
+
+                        <option value="">
+                            Choose Examination Subject
+                        </option>
+
+                        <option value="HTML">
+                            HTML
+                        </option>
+
+                        <option value="CSS">
+                            CSS
+                        </option>
+
+                        <option value="JavaScript">
+                            JavaScript
+                        </option>
+
+                        <option value="DSA">
+                            Data Structures & Algorithms
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- EXAM INFORMATION -->
+
+                <div class="exam-info">
+
+                    <h3>
+                        📋 Examination Details
+                    </h3>
+
+                    <div class="exam-info-grid">
+
+                        <div>
+                            <span>📝</span>
+                            <strong>5</strong>
+                            <small>Questions</small>
+                        </div>
+
+                        <div>
+                            <span>⏱️</span>
+                            <strong>5 Min</strong>
+                            <small>Duration</small>
+                        </div>
+
+                        <div>
+                            <span>⭐</span>
+                            <strong>5</strong>
+                            <small>Total Marks</small>
+                        </div>
+
+                        <div>
+                            <span>🎯</span>
+                            <strong>40%</strong>
+                            <small>Passing Marks</small>
+                        </div>
+
+                    </div>
+
+                    <p>
+                        ✅ +1 Mark for correct answer
+                    </p>
+
+                    <p>
+                        ❌ No negative marking
+                    </p>
+
+                </div>
+
+
+                <div class="form-group agreement">
+
+                    <label class="checkbox-label">
+
+                        <input
+                            type="checkbox"
+                            id="agreeInstructions"
+                            required>
+
+                        <span>
+                            I have read and understood
+                            the examination instructions.
+                        </span>
+
+                    </label>
+
+                </div>
+
+
+                <button
+                    class="btn primary start-exam-btn"
+                    type="submit">
+
+                    🚀 Start Examination →
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==========================================
+     EXAMINATION FEATURES
+========================================== -->
+
+<section id="features"
+         class="features-section">
+
+    <div class="section-heading">
+
+        <span class="section-badge">
+            OUR FEATURES
+        </span>
+
+        <h2>
+            Why Choose ExamPro?
+        </h2>
+
+        <p>
+            Powerful features for a smarter
+            examination experience.
+        </p>
+
+    </div>
+
+    <div class="features-grid">
+
+        <article class="feature-card">
+
+            <div class="feature-icon">📚</div>
+
+            <h3>Multiple Subjects</h3>
+
+            <p>
+                Practice HTML, CSS, JavaScript
+                and DSA examinations.
+            </p>
+
+        </article>
+
+
+        <article class="feature-card">
+
+            <div class="feature-icon">⏱️</div>
+
+            <h3>Smart Timer</h3>
+
+            <p>
+                Countdown timer with automatic
+                submission when time expires.
+            </p>
+
+        </article>
+
+
+        <article class="feature-card">
+
+            <div class="feature-icon">🚩</div>
+
+            <h3>Question Review</h3>
+
+            <p>
+                Mark important questions
+                for review.
+            </p>
+
+        </article>
+
+
+        <article class="feature-card">
+
+            <div class="feature-icon">📊</div>
+
+            <h3>Instant Results</h3>
+
+            <p>
+                Automatically calculate marks,
+                percentage and grades.
+            </p>
+
+        </article>
+
+    </div>
+
+</section>
+
+
+<!-- ==========================================
+     EXAMINATION INSTRUCTIONS
+========================================== -->
+
+<section id="instructions"
+         class="instructions-section">
+
+    <div class="section-heading">
+
+        <span class="section-badge">
+            EXAM GUIDELINES
+        </span>
+
+        <h2>
+            Examination Instructions
+        </h2>
+
+    </div>
+
+    <div class="instructions-card">
+
+        <ol class="instruction-list">
+
+            <li>
+                Enter your correct name and
+                roll number before starting.
+            </li>
+
+            <li>
+                Select your examination subject.
+            </li>
+
+            <li>
+                The examination contains
+                5 multiple-choice questions.
+            </li>
+
+            <li>
+                Total examination duration
+                is 5 minutes.
+            </li>
+
+            <li>
+                Each correct answer carries
+                one mark.
+            </li>
+
+            <li>
+                There is no negative marking.
+            </li>
+
+            <li>
+                You can navigate between
+                questions using the question palette.
+            </li>
+
+            <li>
+                You can mark questions for review.
+            </li>
+
+            <li>
+                The exam will be automatically
+                submitted when time expires.
+            </li>
+
+            <li>
+                Review your answers after
+                completing the examination.
+            </li>
+
+        </ol>
+
+    </div>
+
+</section>
+
+
+<!-- ==========================================
+     EXAMINATION SECTION
+========================================== -->
+
+<section id="exam"
+         class="panel exam-section hidden">
+
+    <!-- EXAM HEADER -->
+
+    <div class="exam-top">
+
+        <div class="exam-heading">
+
+            <span class="exam-badge">
+                🟢 EXAMINATION IN PROGRESS
+            </span>
+
+            <h2 id="examTitle">
+                Online Examination
+            </h2>
+
+            <p id="studentInfo"></p>
+
+        </div>
+
+        <div class="timer-container">
+
+            <span>
+                ⏱️ Time Remaining
+            </span>
+
+            <div class="timer"
+                 id="timer"
+                 aria-live="off">
                 05:00
             </div>
+
         </div>
+
+    </div>
+
+
+    <!-- PROGRESS AREA -->
+
+    <div class="exam-progress">
 
         <div class="progress-top">
-            <span id="questionCounter">Question 1 of 5</span>
-            <span id="progressText">0% Answered</span>
+
+            <span id="questionCounter">
+                Question 1 of 5
+            </span>
+
+            <span id="progressText">
+                0% Answered
+            </span>
+
         </div>
 
-        <div class="progress-track">
+        <div class="progress-track"
+             role="progressbar"
+             aria-label="Exam progress">
+
             <div id="progressBar"></div>
+
         </div>
 
-        <div class="exam-layout">
+    </div>
 
-            <!-- Question Area -->
-            <div class="question-box">
-                <span class="question-label">Multiple Choice Question</span>
 
-                <h3 id="questionText"></h3>
+    <!-- EXAM GRID -->
 
-                <div id="optionsContainer" class="options"></div>
+    <div class="exam-layout">
 
-                <div class="question-actions">
-                    <button id="prevBtn" class="btn outline" type="button">
-                        ← Previous
-                    </button>
 
-                    <button id="reviewBtn" class="btn warning" type="button">
-                        🚩 Mark for Review
-                    </button>
+        <!-- QUESTION AREA -->
 
-                    <button id="nextBtn" class="btn primary" type="button">
-                        Next →
-                    </button>
-                </div>
+        <div class="question-box">
+
+            <div class="question-header">
+
+                <span class="question-label">
+                    📝 Multiple Choice Question
+                </span>
+
+                <span class="marks-badge">
+                    +1 Mark
+                </span>
+
             </div>
 
-            <!-- Question Navigation -->
-            <aside class="navigation-box">
-                <h3>Question Palette</h3>
 
-                <div id="questionPalette" class="question-palette"></div>
+            <div class="question-content">
+
+                <h3 id="questionText">
+                    Your question will appear here.
+                </h3>
+
+                <div
+                    id="optionsContainer"
+                    class="options"
+                    role="group"
+                    aria-label="Answer options">
+                </div>
+
+            </div>
+
+
+            <div class="question-actions">
+
+                <button
+                    id="prevBtn"
+                    class="btn outline"
+                    type="button">
+
+                    ← Previous
+
+                </button>
+
+
+                <button
+                    id="reviewBtn"
+                    class="btn warning"
+                    type="button">
+
+                    🚩 Mark for Review
+
+                </button>
+
+
+                <button
+                    id="nextBtn"
+                    class="btn primary"
+                    type="button">
+
+                    Next Question →
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- QUESTION NAVIGATION -->
+
+        <aside class="navigation-box">
+
+            <div class="navigation-header">
+
+                <h3>
+                    🧭 Question Palette
+                </h3>
+
+                <p>
+                    Select any question to navigate.
+                </p>
+
+            </div>
+
+
+            <div id="questionPalette"
+                 class="question-palette">
+            </div>
+
+
+            <div class="palette-legend">
+
+                <h4>
+                    Question Status
+                </h4>
 
                 <div class="legend">
-                    <span>✅ Answered</span>
-                    <span>🚩 Review</span>
-                    <span>⬜ Not Answered</span>
+
+                    <span>
+                        ✅ Answered
+                    </span>
+
+                    <span>
+                        🚩 Review
+                    </span>
+
+                    <span>
+                        ⬜ Not Answered
+                    </span>
+
                 </div>
 
-                <button id="submitBtn" class="btn danger" type="button">
-                    Submit Examination
+            </div>
+
+
+            <div class="exam-submit-area">
+
+                <p>
+                    Please review your answers
+                    before submitting.
+                </p>
+
+                <button
+                    id="submitBtn"
+                    class="btn danger"
+                    type="button">
+
+                    ✅ Submit Examination
+
                 </button>
-            </aside>
 
-        </div>
-    </section>
+            </div>
 
-    <!-- Result -->
-    <section id="result" class="panel hidden">
-        <div class="result-header">
-            <div class="trophy">🏆</div>
-            <h1>Examination Completed!</h1>
-            <p id="resultStudent"></p>
+        </aside>
+
+    </div>
+
+</section>
+
+
+<!-- ==========================================
+     EXAMINATION RESULT SECTION
+========================================== -->
+
+<section id="result"
+         class="panel result-section hidden">
+
+    <div class="result-header">
+
+        <div class="trophy">
+            🏆
         </div>
+
+        <span class="section-badge">
+            EXAMINATION RESULT
+        </span>
+
+        <h1>
+            Examination Completed!
+        </h1>
+
+        <p id="resultStudent"></p>
+
+        <p>
+            Your examination performance report
+            is ready.
+        </p>
+
+    </div>
+
+
+    <!-- SCORE CIRCLE -->
+
+    <div class="score-section">
 
         <div class="score-circle">
-            <h2 id="scorePercentage">0%</h2>
-            <span>Score</span>
+
+            <h2 id="scorePercentage">
+                0%
+            </h2>
+
+            <span>
+                Overall Score
+            </span>
+
         </div>
 
-        <h2 id="resultStatus" class="result-status"></h2>
+    </div>
 
-        <div class="result-grid">
-            <div class="result-card">
-                <span>✅</span>
-                <h3 id="correctCount">0</h3>
-                <p>Correct</p>
-            </div>
 
-            <div class="result-card">
-                <span>❌</span>
-                <h3 id="wrongCount">0</h3>
-                <p>Wrong</p>
-            </div>
+    <!-- RESULT STATUS -->
 
-            <div class="result-card">
-                <span>➖</span>
-                <h3 id="skippedCount">0</h3>
-                <p>Skipped</p>
-            </div>
+    <h2 id="resultStatus"
+        class="result-status">
+    </h2>
 
-            <div class="result-card">
-                <span>⭐</span>
-                <h3 id="totalScore">0/5</h3>
-                <p>Marks</p>
-            </div>
-        </div>
 
-        <div class="result-actions">
-            <button id="answerReviewBtn" class="btn outline" type="button">
-                📋 Review Answers
-            </button>
-            <button id="restartBtn" class="btn primary" type="button">
-                🔄 New Examination
-            </button>
-        </div>
+    <!-- RESULT STATISTICS -->
 
-        <div id="answerReview" class="answer-review hidden"></div>
-    </section>
+    <div class="result-grid">
+
+        <article class="result-card correct-card">
+
+            <span>✅</span>
+
+            <h3 id="correctCount">
+                0
+            </h3>
+
+            <p>Correct Answers</p>
+
+        </article>
+
+
+        <article class="result-card wrong-card">
+
+            <span>❌</span>
+
+            <h3 id="wrongCount">
+                0
+            </h3>
+
+            <p>Wrong Answers</p>
+
+        </article>
+
+
+        <article class="result-card skipped-card">
+
+            <span>➖</span>
+
+            <h3 id="skippedCount">
+                0
+            </h3>
+
+            <p>Skipped Questions</p>
+
+        </article>
+
+
+        <article class="result-card score-card">
+
+            <span>⭐</span>
+
+            <h3 id="totalScore">
+                0/5
+            </h3>
+
+            <p>Total Marks</p>
+
+        </article>
+
+    </div>
+
+
+    <!-- RESULT ACTIONS -->
+
+    <div class="result-actions">
+
+        <button
+            id="answerReviewBtn"
+            class="btn outline"
+            type="button">
+
+            📋 Review Answers
+
+        </button>
+
+
+        <button
+            id="restartBtn"
+            class="btn primary"
+            type="button">
+
+            🔄 New Examination
+
+        </button>
+
+    </div>
+
+
+    <!-- ANSWER REVIEW -->
+
+    <div id="answerReview"
+         class="answer-review hidden">
+
+    </div>
+
+</section>
 
 </main>
 
-<footer>
-    <p>© 2026 ExamPro | Designed & Developed by Alok Kumar</p>
-    <p>B.Tech CSE | LNCT, Jabalpur</p>
-    <p>📍 Patna, Bihar, India</p>
+
+<!-- ==========================================
+     WEBSITE FOOTER
+========================================== -->
+
+<footer class="footer">
+
+    <div class="footer-container">
+
+        <div class="footer-brand">
+
+            <h2>
+                🎓 ExamPro Advanced
+            </h2>
+
+            <p>
+                Smart Online Examination System
+            </p>
+
+            <p>
+                Learn • Practice • Test • Achieve
+            </p>
+
+        </div>
+
+
+        <div class="footer-links">
+
+            <h3>Quick Links</h3>
+
+            <a href="#registration">
+                Home
+            </a>
+
+            <a href="#features">
+                Features
+            </a>
+
+            <a href="#instructions">
+                Exam Instructions
+            </a>
+
+        </div>
+
+
+        <div class="footer-developer">
+
+            <h3>Developer Information</h3>
+
+            <p>
+                👨‍💻 Alok Kumar
+            </p>
+
+            <p>
+                🎓 B.Tech Computer Science Engineering
+            </p>
+
+            <p>
+                🏫 LNCT, Jabalpur
+            </p>
+
+            <p>
+                📍 Patna, Bihar, India
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+        <p>
+            © 2026 ExamPro Advanced.
+            All Rights Reserved.
+        </p>
+
+        <p>
+            Designed & Developed with ❤️
+            by <strong>Alok Kumar</strong>
+        </p>
+
+        <p>
+            Version 3.0
+        </p>
+
+    </div>
+
 </footer>
 
-<script src="script.js"></script>
+
+<!-- ==========================================
+     JAVASCRIPT
+========================================== -->
+
+<script src="./script.js"></script>
+
 </body>
 </html>
