@@ -282,7 +282,7 @@ contactForm.addEventListener("submit", event => {
 
     // IMPORTANT:
     // Replace this with your real email.
-    const portfolioEmail = "your-email@example.com";
+    const portfolioEmail = "rajalok924@example.com";
 
     if (portfolioEmail === "your-email@example.com") {
         alert(
