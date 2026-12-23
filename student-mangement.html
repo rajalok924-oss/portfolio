@@ -540,3 +540,601 @@
                     </div>
 
                 </div>
+
+            </section>
+
+
+            <!-- ================= MARKS ================= -->
+
+            <section id="marks" class="section">
+
+                <div class="page-header">
+
+                    <div>
+                        <h2>Marks & Results</h2>
+
+                        <p>
+                            Manage academic performance.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="content-card">
+
+                    <div class="table-container">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>Student</th>
+                                    <th>DSA</th>
+                                    <th>OOPS</th>
+                                    <th>DBMS</th>
+                                    <th>Total</th>
+                                    <th>Percentage</th>
+                                    <th>Grade</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="marksTable">
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================= ADMISSION ================= -->
+
+            <section id="admission" class="section">
+
+                <div class="page-header">
+
+                    <div>
+                        <h2>Admission Management</h2>
+
+                        <p>
+                            Register new students into the institution.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="content-card">
+
+                    <h3>New Student Admission</h3>
+
+                    <form id="admissionForm" class="form-grid">
+
+                        <div class="form-group">
+
+                            <label for="admissionName">
+                                Full Name
+                            </label>
+
+                            <input
+                                type="text"
+                                id="admissionName"
+                                required
+                                maxlength="80">
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="admissionRoll">
+                                Roll Number
+                            </label>
+
+                            <input
+                                type="text"
+                                id="admissionRoll"
+                                required
+                                maxlength="30">
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="admissionEmail">
+                                Email Address
+                            </label>
+
+                            <input
+                                type="email"
+                                id="admissionEmail"
+                                required>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="admissionPhone">
+                                Phone Number
+                            </label>
+
+                            <input
+                                type="tel"
+                                id="admissionPhone"
+                                pattern="[0-9]{10}"
+                                maxlength="10"
+                                placeholder="10-digit mobile number"
+                                required>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="admissionBranch">
+                                Branch
+                            </label>
+
+                            <select id="admissionBranch" required>
+
+                                <option value="">Select Branch</option>
+                                <option value="CSE">CSE</option>
+                                <option value="IT">IT</option>
+                                <option value="ECE">ECE</option>
+                                <option value="ME">ME</option>
+                                <option value="CE">CE</option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="admissionSemester">
+                                Semester
+                            </label>
+
+                            <select id="admissionSemester" required>
+
+                                <option value="">Select Semester</option>
+
+                                <option value="1">Semester 1</option>
+                                <option value="2">Semester 2</option>
+                                <option value="3">Semester 3</option>
+                                <option value="4">Semester 4</option>
+                                <option value="5">Semester 5</option>
+                                <option value="6">Semester 6</option>
+                                <option value="7">Semester 7</option>
+                                <option value="8">Semester 8</option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group full-width">
+
+                            <label for="admissionAddress">
+                                Address
+                            </label>
+
+                            <textarea
+                                id="admissionAddress"
+                                rows="3"
+                                maxlength="300"
+                                required></textarea>
+
+                        </div>
+
+
+                        <div class="form-group full-width">
+
+                            <button type="submit" class="primary-btn">
+                                Submit Admission
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================= FEES ================= -->
+
+            <section id="fees" class="section">
+
+                <div class="page-header">
+
+                    <div>
+                        <h2>Fees Management</h2>
+
+                        <p>
+                            Monitor student fee payment records.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="stats-grid">
+
+                    <article class="stat-card">
+
+                        <h3>Total Fees</h3>
+
+                        <p id="totalFees">₹0</p>
+
+                    </article>
+
+
+                    <article class="stat-card">
+
+                        <h3>Collected Fees</h3>
+
+                        <p id="collectedFees">₹0</p>
+
+                    </article>
+
+
+                    <article class="stat-card">
+
+                        <h3>Pending Fees</h3>
+
+                        <p id="pendingFees">₹0</p>
+
+                    </article>
+
+                </div>
+
+
+                <div class="content-card">
+
+                    <h3>Student Fee Records</h3>
+
+                    <div class="table-container">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>Roll No</th>
+                                    <th>Student Name</th>
+                                    <th>Total Fee</th>
+                                    <th>Paid</th>
+                                    <th>Pending</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="feesTable">
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================= NOTICES ================= -->
+
+            <section id="notices" class="section">
+
+                <div class="page-header">
+
+                    <div>
+                        <h2>Notice Board</h2>
+
+                        <p>
+                            Publish important announcements.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="content-card">
+
+                    <h3>Publish New Notice</h3>
+
+                    <form id="noticeForm">
+
+                        <div class="form-group">
+
+                            <label for="noticeTitle">
+                                Notice Title
+                            </label>
+
+                            <input
+                                type="text"
+                                id="noticeTitle"
+                                maxlength="120"
+                                required>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="noticeMessage">
+                                Notice Description
+                            </label>
+
+                            <textarea
+                                id="noticeMessage"
+                                rows="4"
+                                maxlength="1000"
+                                required></textarea>
+
+                        </div>
+
+                        <button type="submit" class="primary-btn">
+                            Publish Notice
+                        </button>
+
+                    </form>
+
+                </div>
+
+
+                <div class="content-card">
+
+                    <h3>Published Notices</h3>
+
+                    <div id="noticeList">
+
+                        <p class="empty-state">
+                            No notices published yet.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================= SETTINGS ================= -->
+
+            <section id="settings" class="section">
+
+                <div class="page-header">
+
+                    <div>
+                        <h2>System Settings</h2>
+
+                        <p>
+                            Customize your dashboard preferences.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="content-card">
+
+                    <h3>Appearance Settings</h3>
+
+                    <div class="setting-item">
+
+                        <div>
+                            <h4>Dark Mode</h4>
+                            <p>Switch dashboard appearance.</p>
+                        </div>
+
+                        <button
+                            id="settingsThemeToggle"
+                            class="secondary-btn"
+                            type="button">
+                            Toggle Theme
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div class="content-card">
+
+                    <h3>Project Information</h3>
+
+                    <p><strong>Project:</strong>
+                        Student Management System
+                    </p>
+
+                    <p><strong>Version:</strong> 2.0</p>
+
+                    <p><strong>Developer:</strong>
+                        Alok Kumar
+                    </p>
+
+                    <p><strong>Technology:</strong>
+                        HTML, CSS, JavaScript
+                    </p>
+
+                </div>
+
+            </section>
+
+
+        </main>
+
+
+        <!-- ================= FOOTER ================= -->
+
+        <footer class="footer">
+
+            <p>
+                © 2026 EduAdmin Pro. All Rights Reserved.
+            </p>
+
+            <p>
+                Designed & Developed by
+                <strong>Alok Kumar</strong>
+            </p>
+
+        </footer>
+
+    </div>
+
+</div>
+
+
+
+<!-- ================= STUDENT MODAL ================= -->
+
+<dialog id="studentDialog" class="modal">
+
+    <form id="studentForm" class="student-form">
+
+        <div class="modal-header">
+
+            <h2 id="modalTitle">Add Student</h2>
+
+            <button
+                type="button"
+                id="closeModal"
+                class="close-btn"
+                aria-label="Close student form">
+                ✕
+            </button>
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label for="roll">Roll Number</label>
+
+            <input
+                type="text"
+                id="roll"
+                maxlength="30"
+                required>
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label for="studentName">
+                Full Name
+            </label>
+
+            <input
+                type="text"
+                id="studentName"
+                maxlength="80"
+                required>
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label for="branch">Branch</label>
+
+            <select id="branch" required>
+
+                <option value="">Select Branch</option>
+                <option value="CSE">CSE</option>
+                <option value="IT">IT</option>
+                <option value="ECE">ECE</option>
+                <option value="ME">ME</option>
+                <option value="CE">CE</option>
+
+            </select>
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label for="semester">
+                Semester
+            </label>
+
+            <select id="semester" required>
+
+                <option value="">Select Semester</option>
+                <option value="1">Semester 1</option>
+                <option value="2">Semester 2</option>
+                <option value="3">Semester 3</option>
+                <option value="4">Semester 4</option>
+                <option value="5">Semester 5</option>
+                <option value="6">Semester 6</option>
+                <option value="7">Semester 7</option>
+                <option value="8">Semester 8</option>
+
+            </select>
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label for="studentEmail">
+                Email Address
+            </label>
+
+            <input
+                type="email"
+                id="studentEmail"
+                maxlength="120"
+                required>
+
+        </div>
+
+
+        <p id="formError" class="error" role="alert"></p>
+
+
+        <div class="modal-actions">
+
+            <button
+                type="button"
+                id="cancelStudentBtn"
+                class="secondary-btn">
+                Cancel
+            </button>
+
+            <button type="submit" class="primary-btn">
+                Save Student
+            </button>
+
+        </div>
+
+    </form>
+
+</dialog>
+
+
+<!-- ================= NOTIFICATION ================= -->
+
+<div
+    id="toast"
+    class="toast"
+    role="status"
+    aria-live="polite">
+</div>
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script src="mange.js" defer></script>
+
+</body>
+</html>
