@@ -1164,3 +1164,27 @@ body.dark-mode {
         scroll-behavior: auto !important;
     }
 }
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+}
+
+.welcome-popup {
+    width: min(90%, 650px);
+    max-height: 90vh;
+    overflow-y: auto;
+    margin: auto;
+    text-align: center;
+}
+
+@media (max-width: 768px) {
+    .welcome-popup {
+        width: 95%;
+        padding: 20px;
+    }
+}
