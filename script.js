@@ -1,986 +1,1109 @@
-/* ==========================================
-   EXAMPRO - ONLINE EXAMINATION SYSTEM
-   Developed by Alok Kumar
-========================================== */
-
 "use strict";
 
-/* ==========================================
-   1. QUESTION BANK
-========================================== */
+/* =========================================
+   EXAMPRO ADVANCED
+   ONLINE EXAMINATION SYSTEM
+   DEVELOPED BY ALOK KUMAR
+========================================= */
 
-const questionBank = {
+document.addEventListener("DOMContentLoaded", () => {
 
-    HTML: [
-        {
-            question: "What does HTML stand for?",
-            options: [
-                "Hyper Text Markup Language",
-                "High Text Machine Language",
-                "Hyper Transfer Markup Language",
-                "Home Tool Markup Language"
-            ],
-            answer: 0
-        },
-        {
-            question: "Which tag is used for the largest heading?",
-            options: ["<h6>", "<h1>", "<head>", "<header>"],
-            answer: 1
-        },
-        {
-            question: "Which HTML tag creates a hyperlink?",
-            options: ["<link>", "<a>", "<href>", "<url>"],
-            answer: 1
-        },
-        {
-            question: "Which tag is used to insert an image?",
-            options: ["<picture>", "<image>", "<img>", "<src>"],
-            answer: 2
-        },
-        {
-            question: "Which attribute provides alternative text for an image?",
-            options: ["title", "alt", "src", "href"],
-            answer: 1
+    const $ = id => document.getElementById(id);
+
+    const EXAM_DURATION = 5 * 60;
+    const EXAM_KEY = "exampro_active_exam";
+    const THEME_KEY = "exampro_theme";
+
+    let questions = [];
+    let answers = {};
+    let reviews = new Set();
+
+    let currentQuestion = 0;
+    let remainingTime = EXAM_DURATION;
+    let timerInterval = null;
+    let endTime = null;
+
+    let student = null;
+    let examSubmitted = false;
+
+    // =====================================
+    // QUESTION BANK
+    // =====================================
+
+    const questionBank = {
+
+        HTML: [
+            {
+                q: "What does HTML stand for?",
+                options: [
+                    "Hyper Text Markup Language",
+                    "High Text Machine Language",
+                    "Hyper Tool Multi Language",
+                    "Home Text Markup Language"
+                ],
+                answer: 0
+            },
+            {
+                q: "Which tag creates a hyperlink?",
+                options: [
+                    "<link>",
+                    "<a>",
+                    "<href>",
+                    "<url>"
+                ],
+                answer: 1
+            },
+            {
+                q: "Which HTML tag displays an image?",
+                options: [
+                    "<picture>",
+                    "<src>",
+                    "<img>",
+                    "<image>"
+                ],
+                answer: 2
+            },
+            {
+                q: "Which HTML element is used for the largest heading?",
+                options: [
+                    "<h6>",
+                    "<heading>",
+                    "<head>",
+                    "<h1>"
+                ],
+                answer: 3
+            },
+            {
+                q: "Which attribute provides alternative text for images?",
+                options: [
+                    "title",
+                    "alt",
+                    "src",
+                    "name"
+                ],
+                answer: 1
+            }
+        ],
+
+        CSS: [
+            {
+                q: "What does CSS stand for?",
+                options: [
+                    "Computer Style Sheets",
+                    "Creative Style System",
+                    "Cascading Style Sheets",
+                    "Colorful Style Sheets"
+                ],
+                answer: 2
+            },
+            {
+                q: "Which property changes text color?",
+                options: [
+                    "background",
+                    "color",
+                    "font-style",
+                    "text-color"
+                ],
+                answer: 1
+            },
+            {
+                q: "Which selector targets an element with id='box'?",
+                options: [
+                    ".box",
+                    "#box",
+                    "*box",
+                    "box#"
+                ],
+                answer: 1
+            },
+            {
+                q: "Which CSS property controls text size?",
+                options: [
+                    "font-size",
+                    "text-size",
+                    "size",
+                    "font-weight"
+                ],
+                answer: 0
+            },
+            {
+                q: "Which declaration enables Flexbox?",
+                options: [
+                    "position: flex",
+                    "display: block",
+                    "display: flex",
+                    "float: flex"
+                ],
+                answer: 2
+            }
+        ],
+
+        JavaScript: [
+            {
+                q: "Which keyword declares a block-scoped variable?",
+                options: [
+                    "var",
+                    "let",
+                    "define",
+                    "int"
+                ],
+                answer: 1
+            },
+            {
+                q: "Which operator checks strict equality?",
+                options: [
+                    "=",
+                    "==",
+                    "===",
+                    "!="
+                ],
+                answer: 2
+            },
+            {
+                q: "Which method converts JSON text into a JavaScript value?",
+                options: [
+                    "JSON.parse()",
+                    "JSON.stringify()",
+                    "JSON.convert()",
+                    "JSON.read()"
+                ],
+                answer: 0
+            },
+            {
+                q: "Which method selects an element by its ID?",
+                options: [
+                    "document.query()",
+                    "document.getElementById()",
+                    "document.findId()",
+                    "document.selectId()"
+                ],
+                answer: 1
+            },
+            {
+                q: "What is the result of typeof []?",
+                options: [
+                    "array",
+                    "list",
+                    "object",
+                    "undefined"
+                ],
+                answer: 2
+            }
+        ],
+
+        DSA: [
+            {
+                q: "Which data structure follows LIFO?",
+                options: [
+                    "Queue",
+                    "Stack",
+                    "Tree",
+                    "Graph"
+                ],
+                answer: 1
+            },
+            {
+                q: "Which data structure follows FIFO?",
+                options: [
+                    "Stack",
+                    "Tree",
+                    "Queue",
+                    "Heap"
+                ],
+                answer: 2
+            },
+            {
+                q: "What is the time complexity of binary search?",
+                options: [
+                    "O(n)",
+                    "O(n²)",
+                    "O(log n)",
+                    "O(1)"
+                ],
+                answer: 2
+            },
+            {
+                q: "Which data structure uses nodes and edges?",
+                options: [
+                    "Array",
+                    "Graph",
+                    "Stack",
+                    "Queue"
+                ],
+                answer: 1
+            },
+            {
+                q: "What is the time complexity of accessing an array element by index?",
+                options: [
+                    "O(n)",
+                    "O(log n)",
+                    "O(n²)",
+                    "O(1)"
+                ],
+                answer: 3
+            }
+        ]
+    };
+
+    // =====================================
+    // UTILITY FUNCTIONS
+    // =====================================
+
+    function escapeHTML(value) {
+        return String(value ?? "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#39;");
+    }
+
+    function shuffleArray(array) {
+
+        const shuffled = [...array];
+
+        for (let i = shuffled.length - 1; i > 0; i--) {
+
+            const j = Math.floor(
+                Math.random() * (i + 1)
+            );
+
+            [shuffled[i], shuffled[j]] =
+                [shuffled[j], shuffled[i]];
         }
-    ],
 
-    CSS: [
-        {
-            question: "What does CSS stand for?",
-            options: [
-                "Creative Style Sheets",
-                "Cascading Style Sheets",
-                "Computer Style Sheets",
-                "Colorful Style Sheets"
-            ],
-            answer: 1
-        },
-        {
-            question: "Which property changes text color?",
-            options: ["font-color", "text-color", "color", "foreground"],
-            answer: 2
-        },
-        {
-            question: "Which property controls text size?",
-            options: ["font-size", "text-size", "font-style", "size"],
-            answer: 0
-        },
-        {
-            question: "Which display value enables Flexbox?",
-            options: ["block", "flex", "inline", "grid"],
-            answer: 1
-        },
-        {
-            question: "Which selector targets an element with id='box'?",
-            options: [".box", "#box", "box", "*box"],
-            answer: 1
-        }
-    ],
+        return shuffled;
+    }
 
-    JavaScript: [
-        {
-            question: "Which keyword declares a block-scoped variable?",
-            options: ["var", "let", "define", "variable"],
-            answer: 1
-        },
-        {
-            question: "Which method writes a message to the browser console?",
-            options: [
-                "console.log()",
-                "print()",
-                "document.print()",
-                "alert.log()"
-            ],
-            answer: 0
-        },
-        {
-            question: "Which operator checks strict equality?",
-            options: ["==", "=", "===", "!="],
-            answer: 2
-        },
-        {
-            question: "Which method adds an element to the end of an array?",
-            options: ["push()", "pop()", "shift()", "slice()"],
-            answer: 0
-        },
-        {
-            question: "Which method selects an element using its ID?",
-            options: [
-                "document.getElementById()",
-                "document.querySelectorAll()",
-                "document.getElementsByClassName()",
-                "window.getElement()"
-            ],
-            answer: 0
-        }
-    ],
+    function showSection(sectionId) {
 
-    DSA: [
-        {
-            question: "What does DSA stand for?",
-            options: [
-                "Data Structure and Algorithm",
-                "Digital System Architecture",
-                "Data Software Application",
-                "Dynamic System Analysis"
-            ],
-            answer: 0
-        },
-        {
-            question: "Which data structure follows LIFO?",
-            options: ["Queue", "Stack", "Array", "Linked List"],
-            answer: 1
-        },
-        {
-            question: "What is the time complexity of binary search?",
-            options: ["O(n)", "O(n²)", "O(log n)", "O(1)"],
-            answer: 2
-        },
-        {
-            question: "Which data structure follows FIFO?",
-            options: ["Stack", "Tree", "Queue", "Graph"],
-            answer: 2
-        },
-        {
-            question: "Which sorting algorithm has O(n log n) worst-case time complexity?",
-            options: [
-                "Bubble Sort",
-                "Selection Sort",
-                "Merge Sort",
-                "Insertion Sort"
-            ],
-            answer: 2
-        }
-    ]
+        ["registration", "exam", "result"]
+            .forEach(id => {
+                $(id).classList.add("hidden");
+            });
 
-};
+        $(sectionId).classList.remove("hidden");
+    }
 
-/* ==========================================
-   2. GLOBAL VARIABLES
-========================================== */
+    // =====================================
+    // WELCOME POPUP
+    // =====================================
 
-const $ = id => document.getElementById(id);
+    function showWelcomePopup() {
 
-const EXAM_TIME = 5 * 60;
+        if ($("alokWelcome")) return;
 
-let currentQuestion = 0;
-let questions = [];
-let answers = [];
-let reviewed = [];
+        const popup = document.createElement("div");
 
-let timeLeft = EXAM_TIME;
-let timerInterval = null;
-let deadline = 0;
+        popup.id = "alokWelcome";
 
-let student = {
-    name: "",
-    roll: "",
-    subject: ""
-};
+        popup.innerHTML = `
+            <div class="welcome-popup-card"
+                 role="dialog"
+                 aria-modal="true"
+                 aria-labelledby="welcomeHeading">
 
-let examActive = false;
-let examSubmitted = false;
+                <div class="welcome-emoji">🎓</div>
 
-/* ==========================================
-   3. WELCOME POPUP
-========================================== */
+                <h1 id="welcomeHeading">
+                    Welcome to Alok Website! 🎉
+                </h1>
 
-function showWelcomePopup() {
-
-    const popup = document.createElement("dialog");
-
-    popup.id = "welcomePopup";
-
-    popup.setAttribute(
-        "aria-labelledby",
-        "welcomePopupTitle"
-    );
-
-    popup.innerHTML = `
-        <div class="welcome-popup-content">
-
-            <div class="popup-icon">🎓</div>
-
-            <h2 id="welcomePopupTitle">
-                Welcome Alok Kumar!
-            </h2>
-
-            <p class="popup-subtitle">
-                Welcome to ExamPro
-            </p>
-
-            <div class="exam-wishes">
-
-                <h3>📝 Best Wishes for Your Exams!</h3>
+                <h2>ExamPro Advanced</h2>
 
                 <p>
-                    Believe in yourself, stay focused
-                    and give your best.
+                    Your Smart Online Examination Platform
                 </p>
 
                 <p>
-                    Keep Learning, Keep Growing
-                    and Achieve Your Dreams! 🚀
+                    Learn • Practice • Test • Achieve
                 </p>
+
+                <p class="welcome-developer">
+                    ✨ Designed & Developed by Alok Kumar ✨
+                </p>
+
+                <button id="welcomeStartBtn" type="button">
+                    🚀 Let's Get Started
+                </button>
 
             </div>
+        `;
 
-            <button type="button"
-                    id="closeWelcomePopup"
-                    class="popup-start-btn">
-                Let's Get Started 🚀
-            </button>
+        document.body.appendChild(popup);
 
-            <p class="popup-footer">
-                Designed & Developed by Alok Kumar
-            </p>
+        $("welcomeStartBtn").focus();
 
-        </div>
-    `;
-
-    const style = document.createElement("style");
-
-    style.textContent = `
-        #welcomePopup {
-            width: min(90%, 450px);
-            max-height: 90vh;
-            margin: auto;
-            padding: 0;
-            border: none;
-            border-radius: 24px;
-            background: transparent;
-            box-shadow: 0 25px 70px rgba(0,0,0,.35);
-            overflow-y: auto;
-        }
-
-        #welcomePopup::backdrop {
-            background: rgba(15,23,42,.75);
-            backdrop-filter: blur(7px);
-        }
-
-        .welcome-popup-content {
-            background: linear-gradient(
-                135deg,
-                #4f46e5,
-                #7c3aed,
-                #9333ea
-            );
-            padding: 40px 28px;
-            text-align: center;
-            color: white;
-            font-family: Arial, sans-serif;
-        }
-
-        .popup-icon {
-            font-size: 55px;
-            margin-bottom: 15px;
-            animation: popupFloat 2s infinite alternate;
-        }
-
-        .welcome-popup-content h2 {
-            font-size: 28px;
-            margin-bottom: 10px;
-        }
-
-        .popup-subtitle {
-            font-size: 15px;
-            margin-bottom: 22px;
-        }
-
-        .exam-wishes {
-            border: 1px solid rgba(255,255,255,.2);
-            border-radius: 16px;
-            padding: 20px;
-            background: rgba(255,255,255,.13);
-            margin-bottom: 25px;
-        }
-
-        .exam-wishes h3 {
-            font-size: 18px;
-            margin-bottom: 12px;
-        }
-
-        .exam-wishes p {
-            font-size: 13px;
-            line-height: 1.8;
-            margin-bottom: 10px;
-        }
-
-        .popup-start-btn {
-            border: none;
-            background: white;
-            color: #4f46e5;
-            border-radius: 12px;
-            padding: 13px 30px;
-            font-size: 14px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: .3s;
-        }
-
-        .popup-start-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 25px rgba(0,0,0,.2);
-        }
-
-        .popup-footer {
-            margin-top: 22px;
-            font-size: 11px;
-            opacity: .85;
-        }
-
-        @keyframes popupFloat {
-            from { transform: translateY(0); }
-            to { transform: translateY(-10px); }
-        }
-
-        @media(max-width:480px) {
-            .welcome-popup-content {
-                padding: 30px 18px;
-            }
-
-            .welcome-popup-content h2 {
-                font-size: 23px;
-            }
-        }
-
-        @media(prefers-reduced-motion:reduce) {
-            .popup-icon {
-                animation: none;
-            }
-        }
-    `;
-
-    document.head.appendChild(style);
-    document.body.appendChild(popup);
-
-    $("closeWelcomePopup").addEventListener(
-        "click",
-        () => popup.close()
-    );
-
-    popup.addEventListener("close", () => {
-        popup.remove();
-        style.remove();
-    });
-
-    popup.showModal();
-}
-
-/* ==========================================
-   4. DARK / LIGHT MODE
-========================================== */
-
-function loadTheme() {
-
-    let savedTheme = null;
-
-    try {
-        savedTheme = localStorage.getItem("exampro_theme");
-    } catch {
-        savedTheme = null;
-    }
-
-    if (savedTheme === "dark") {
-        document.body.classList.add("dark-mode");
-    }
-
-    updateThemeButton();
-}
-
-function updateThemeButton() {
-
-    const dark = document.body.classList.contains("dark-mode");
-
-    $("themeBtn").textContent = dark ? "☀️" : "🌙";
-
-    $("themeBtn").setAttribute(
-        "aria-label",
-        dark ? "Switch to light mode" : "Switch to dark mode"
-    );
-}
-
-$("themeBtn").addEventListener("click", () => {
-
-    document.body.classList.toggle("dark-mode");
-
-    try {
-        localStorage.setItem(
-            "exampro_theme",
-            document.body.classList.contains("dark-mode")
-                ? "dark"
-                : "light"
-        );
-    } catch {
-        // Theme still works for this session.
-    }
-
-    updateThemeButton();
-});
-
-/* ==========================================
-   5. SWITCH SECTIONS
-========================================== */
-
-function showPanel(id) {
-
-    ["registration", "exam", "result"]
-        .forEach(panel => {
-            $(panel).classList.toggle(
-                "hidden",
-                panel !== id
-            );
+        $("welcomeStartBtn").addEventListener("click", () => {
+            popup.remove();
         });
+    }
 
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
+    showWelcomePopup();
+
+    // =====================================
+    // DARK MODE
+    // =====================================
+
+    function applyTheme(theme) {
+
+        const dark = theme === "dark";
+
+        document.body.classList.toggle(
+            "dark-mode",
+            dark
+        );
+
+        $("themeBtn").textContent = dark ? "☀️" : "🌙";
+
+        localStorage.setItem(
+            THEME_KEY,
+            dark ? "dark" : "light"
+        );
+    }
+
+    $("themeBtn").addEventListener("click", () => {
+
+        const dark = document.body.classList
+            .contains("dark-mode");
+
+        applyTheme(dark ? "light" : "dark");
     });
-}
 
-/* ==========================================
-   6. START EXAMINATION
-========================================== */
+    applyTheme(
+        localStorage.getItem(THEME_KEY) || "light"
+    );
 
-$("registrationForm").addEventListener(
-    "submit",
-    event => {
+    // =====================================
+    // SAVE EXAM PROGRESS
+    // =====================================
 
-        event.preventDefault();
+    function saveProgress() {
 
-        const name = $("studentName").value.trim();
-        const roll = $("rollNumber").value.trim();
-        const subject = $("subject").value;
+        if (!student || examSubmitted) return;
 
-        if (!name || !roll || !questionBank[subject]) {
-            alert("Please enter valid student details.");
-            return;
+        const data = {
+            student,
+            questions,
+            answers,
+            reviews: [...reviews],
+            currentQuestion,
+            remainingTime,
+            endTime
+        };
+
+        localStorage.setItem(
+            EXAM_KEY,
+            JSON.stringify(data)
+        );
+    }
+
+    function clearProgress() {
+        localStorage.removeItem(EXAM_KEY);
+    }
+
+    // =====================================
+    // START EXAMINATION
+    // =====================================
+
+    $("registrationForm").addEventListener(
+        "submit",
+        event => {
+
+            event.preventDefault();
+
+            const name = $("studentName").value.trim();
+            const roll = $("rollNumber").value.trim();
+            const subject = $("subject").value;
+
+            if (!name || !roll || !questionBank[subject]) {
+                alert("Please enter valid student details.");
+                return;
+            }
+
+            student = { name, roll, subject };
+
+            questions = shuffleArray(
+                questionBank[subject]
+            );
+
+            answers = {};
+            reviews = new Set();
+
+            currentQuestion = 0;
+            remainingTime = EXAM_DURATION;
+
+            examSubmitted = false;
+
+            endTime = Date.now() +
+                EXAM_DURATION * 1000;
+
+            initializeExam();
         }
+    );
 
-        student = { name, roll, subject };
+    // =====================================
+    // INITIALIZE EXAM
+    // =====================================
 
-        questions = [...questionBank[subject]];
+    function initializeExam() {
 
-        currentQuestion = 0;
-
-        answers = Array(questions.length).fill(null);
-
-        reviewed = Array(questions.length).fill(false);
-
-        timeLeft = EXAM_TIME;
-
-        examActive = true;
-        examSubmitted = false;
+        showSection("exam");
 
         $("examTitle").textContent =
-            subject + " Examination";
+            `${student.subject} Examination`;
 
         $("studentInfo").textContent =
-            `${name} | Roll No: ${roll}`;
-
-        showPanel("exam");
+            `${student.name} | Roll No: ${student.roll}`;
 
         renderQuestion();
         renderPalette();
         updateProgress();
 
         startTimer();
+        saveProgress();
     }
-);
 
-/* ==========================================
-   7. EXAM TIMER
-========================================== */
+    // =====================================
+    // RENDER QUESTIONS
+    // =====================================
 
-function startTimer() {
+    function renderQuestion() {
 
-    clearInterval(timerInterval);
+        const question = questions[currentQuestion];
 
-    deadline = Date.now() + EXAM_TIME * 1000;
+        if (!question) return;
 
-    updateTimer();
+        $("questionCounter").textContent =
+            `Question ${currentQuestion + 1} of ${questions.length}`;
 
-    timerInterval = setInterval(() => {
+        $("questionText").textContent = question.q;
 
-        if (!examActive) {
-            clearInterval(timerInterval);
+        const container = $("optionsContainer");
+
+        container.innerHTML = "";
+
+        question.options.forEach((option, index) => {
+
+            const label = document.createElement("label");
+
+            label.className = "exam-option";
+
+            if (answers[currentQuestion] === index) {
+                label.classList.add("selected");
+            }
+
+            const input = document.createElement("input");
+
+            input.type = "radio";
+            input.name = "examAnswer";
+            input.value = index;
+
+            input.checked =
+                answers[currentQuestion] === index;
+
+            const span = document.createElement("span");
+
+            span.textContent =
+                `${String.fromCharCode(65 + index)}. ${option}`;
+
+            label.append(input, span);
+
+            input.addEventListener("change", () => {
+
+                answers[currentQuestion] = index;
+
+                renderQuestion();
+                renderPalette();
+                updateProgress();
+                saveProgress();
+            });
+
+            container.appendChild(label);
+        });
+
+        $("prevBtn").disabled = currentQuestion === 0;
+
+        $("nextBtn").textContent =
+            currentQuestion === questions.length - 1
+                ? "Finish Navigation ✓"
+                : "Next →";
+
+        $("reviewBtn").textContent =
+            reviews.has(currentQuestion)
+                ? "🚩 Remove Review"
+                : "🚩 Mark for Review";
+    }
+
+    // =====================================
+    // QUESTION NAVIGATION
+    // =====================================
+
+    function goToQuestion(index) {
+
+        if (index < 0 || index >= questions.length) {
             return;
         }
 
-        timeLeft = Math.max(
-            0,
-            Math.ceil((deadline - Date.now()) / 1000)
+        currentQuestion = index;
+
+        renderQuestion();
+        renderPalette();
+        saveProgress();
+    }
+
+    $("prevBtn").addEventListener("click", () => {
+        goToQuestion(currentQuestion - 1);
+    });
+
+    $("nextBtn").addEventListener("click", () => {
+
+        if (currentQuestion < questions.length - 1) {
+            goToQuestion(currentQuestion + 1);
+        } else {
+            confirmSubmission();
+        }
+    });
+
+    // =====================================
+    // MARK FOR REVIEW
+    // =====================================
+
+    $("reviewBtn").addEventListener("click", () => {
+
+        if (reviews.has(currentQuestion)) {
+            reviews.delete(currentQuestion);
+        } else {
+            reviews.add(currentQuestion);
+        }
+
+        renderQuestion();
+        renderPalette();
+        saveProgress();
+    });
+
+    // =====================================
+    // QUESTION PALETTE
+    // =====================================
+
+    function renderPalette() {
+
+        const palette = $("questionPalette");
+
+        palette.innerHTML = "";
+
+        questions.forEach((question, index) => {
+
+            const button = document.createElement("button");
+
+            button.type = "button";
+            button.className = "palette-btn";
+
+            button.textContent = index + 1;
+
+            if (Object.hasOwn(answers, index)) {
+                button.classList.add("answered");
+            }
+
+            if (reviews.has(index)) {
+                button.classList.add("review");
+            }
+
+            if (index === currentQuestion) {
+                button.classList.add("current");
+            }
+
+            button.setAttribute(
+                "aria-label",
+                `Go to question ${index + 1}`
+            );
+
+            button.addEventListener("click", () => {
+                goToQuestion(index);
+            });
+
+            palette.appendChild(button);
+        });
+    }
+
+    // =====================================
+    // PROGRESS BAR
+    // =====================================
+
+    function updateProgress() {
+
+        const answered = Object.keys(answers).length;
+
+        const percentage = Math.round(
+            answered / questions.length * 100
         );
+
+        $("progressText").textContent =
+            `${percentage}% Answered`;
+
+        $("progressBar").style.width =
+            `${percentage}%`;
+    }
+
+    // =====================================
+    // EXAM TIMER
+    // =====================================
+
+    function startTimer() {
+
+        clearInterval(timerInterval);
 
         updateTimer();
 
-        if (timeLeft <= 0) {
-            submitExam(true);
-        }
-
-    }, 250);
-}
-
-function updateTimer() {
-
-    const minutes = Math.floor(timeLeft / 60);
-
-    const seconds = timeLeft % 60;
-
-    $("timer").textContent =
-        String(minutes).padStart(2, "0") +
-        ":" +
-        String(seconds).padStart(2, "0");
-
-    $("timer").classList.toggle(
-        "timer-warning",
-        timeLeft <= 60
-    );
-}
-
-/* ==========================================
-   8. RENDER QUESTIONS
-========================================== */
-
-function renderQuestion() {
-
-    if (!examActive) return;
-
-    const question = questions[currentQuestion];
-
-    $("questionCounter").textContent =
-        `Question ${currentQuestion + 1} of ${questions.length}`;
-
-    $("questionText").textContent =
-        question.question;
-
-    const container = $("optionsContainer");
-
-    container.replaceChildren();
-
-    question.options.forEach((option, index) => {
-
-        const label = document.createElement("label");
-
-        label.className = "option";
-
-        const radio = document.createElement("input");
-
-        radio.type = "radio";
-        radio.name = "examOption";
-        radio.value = index;
-
-        radio.checked =
-            answers[currentQuestion] === index;
-
-        const text = document.createElement("span");
-
-        text.textContent = option;
-
-        label.append(radio, text);
-
-        if (radio.checked) {
-            label.classList.add("selected");
-        }
-
-        radio.addEventListener("change", () => {
-
-            answers[currentQuestion] = index;
-
-            reviewed[currentQuestion] = false;
-
-            renderQuestion();
-            renderPalette();
-            updateProgress();
-        });
-
-        container.appendChild(label);
-
-    });
-
-    $("prevBtn").disabled =
-        currentQuestion === 0;
-
-    $("nextBtn").textContent =
-        currentQuestion === questions.length - 1
-            ? "Finish →"
-            : "Next →";
-
-    $("reviewBtn").textContent =
-        reviewed[currentQuestion]
-            ? "🚩 Remove Review"
-            : "🚩 Mark for Review";
-}
-
-/* ==========================================
-   9. NEXT / PREVIOUS
-========================================== */
-
-$("nextBtn").addEventListener("click", () => {
-
-    if (!examActive) return;
-
-    if (currentQuestion < questions.length - 1) {
-
-        currentQuestion++;
-
-        renderQuestion();
-
-    } else {
-
-        confirmSubmission();
-
+        timerInterval = setInterval(() => {
+            updateTimer();
+        }, 1000);
     }
-});
 
-$("prevBtn").addEventListener("click", () => {
+    function updateTimer() {
 
-    if (!examActive || currentQuestion === 0) return;
-
-    currentQuestion--;
-
-    renderQuestion();
-});
-
-/* ==========================================
-   10. MARK FOR REVIEW
-========================================== */
-
-$("reviewBtn").addEventListener("click", () => {
-
-    if (!examActive) return;
-
-    reviewed[currentQuestion] =
-        !reviewed[currentQuestion];
-
-    renderQuestion();
-    renderPalette();
-});
-
-/* ==========================================
-   11. QUESTION PALETTE
-========================================== */
-
-function renderPalette() {
-
-    const palette = $("questionPalette");
-
-    palette.replaceChildren();
-
-    questions.forEach((_, index) => {
-
-        const button = document.createElement("button");
-
-        button.type = "button";
-
-        button.textContent = index + 1;
-
-        button.className = "palette-btn";
-
-        if (answers[index] !== null) {
-            button.classList.add("answered");
-        }
-
-        if (reviewed[index]) {
-            button.classList.add("review");
-        }
-
-        if (index === currentQuestion) {
-            button.classList.add("current");
-        }
-
-        button.setAttribute(
-            "aria-label",
-            `Go to question ${index + 1}`
+        remainingTime = Math.max(
+            0,
+            Math.ceil((endTime - Date.now()) / 1000)
         );
 
-        button.addEventListener("click", () => {
+        const minutes = Math.floor(remainingTime / 60);
+        const seconds = remainingTime % 60;
 
-            currentQuestion = index;
+        $("timer").textContent =
+            `${String(minutes).padStart(2, "0")}:` +
+            `${String(seconds).padStart(2, "0")}`;
 
-            renderQuestion();
-            renderPalette();
+        if (remainingTime <= 60) {
+            $("timer").classList.add("time-warning");
+        } else {
+            $("timer").classList.remove("time-warning");
+        }
+
+        if (remainingTime === 0 && !examSubmitted) {
+
+            clearInterval(timerInterval);
+
+            submitExam(true);
+        }
+    }
+
+    // =====================================
+    // CONFIRM SUBMISSION
+    // =====================================
+
+    $("submitBtn").addEventListener(
+        "click",
+        confirmSubmission
+    );
+
+    function confirmSubmission() {
+
+        const answered = Object.keys(answers).length;
+
+        const unanswered = questions.length - answered;
+
+        const message =
+            `Answered: ${answered}\n` +
+            `Unanswered: ${unanswered}\n` +
+            `Marked for Review: ${reviews.size}\n\n` +
+            `Are you sure you want to submit?`;
+
+        if (confirm(message)) {
+            submitExam(false);
+        }
+    }
+
+    // =====================================
+    // SUBMIT EXAM
+    // =====================================
+
+    function submitExam(autoSubmitted = false) {
+
+        if (examSubmitted) return;
+
+        examSubmitted = true;
+
+        clearInterval(timerInterval);
+
+        let correct = 0;
+        let wrong = 0;
+        let skipped = 0;
+
+        questions.forEach((question, index) => {
+
+            if (!Object.hasOwn(answers, index)) {
+                skipped++;
+            } else if (answers[index] === question.answer) {
+                correct++;
+            } else {
+                wrong++;
+            }
         });
 
-        palette.appendChild(button);
-    });
-}
+        const total = questions.length;
 
-/* ==========================================
-   12. EXAM PROGRESS
-========================================== */
+        const percentage = Math.round(
+            correct / total * 100
+        );
 
-function updateProgress() {
+        showSection("result");
 
-    const answered = answers.filter(
-        answer => answer !== null
-    ).length;
+        $("resultStudent").textContent =
+            `${student.name} | ${student.subject} | Roll: ${student.roll}`;
 
-    const percentage = Math.round(
-        (answered / questions.length) * 100
-    );
+        $("scorePercentage").textContent =
+            `${percentage}%`;
 
-    $("progressText").textContent =
-        percentage + "% Answered";
+        $("correctCount").textContent = correct;
+        $("wrongCount").textContent = wrong;
+        $("skippedCount").textContent = skipped;
 
-    $("progressBar").style.width =
-        percentage + "%";
-}
+        $("totalScore").textContent =
+            `${correct}/${total}`;
 
-/* ==========================================
-   13. CONFIRM SUBMISSION
-========================================== */
+        let grade;
+        let resultMessage;
 
-function confirmSubmission() {
-
-    if (!examActive) return;
-
-    const unanswered = answers.filter(
-        answer => answer === null
-    ).length;
-
-    const message = unanswered > 0
-        ? `You have ${unanswered} unanswered question(s). Submit anyway?`
-        : "Are you sure you want to submit your examination?";
-
-    if (confirm(message)) {
-        submitExam(false);
-    }
-}
-
-$("submitBtn").addEventListener(
-    "click",
-    confirmSubmission
-);
-
-/* ==========================================
-   14. SUBMIT EXAM
-========================================== */
-
-function submitExam(autoSubmit = false) {
-
-    if (!examActive || examSubmitted) return;
-
-    examActive = false;
-    examSubmitted = true;
-
-    clearInterval(timerInterval);
-
-    timeLeft = 0;
-
-    let correct = 0;
-    let wrong = 0;
-    let skipped = 0;
-
-    questions.forEach((question, index) => {
-
-        if (answers[index] === null) {
-
-            skipped++;
-
-        } else if (answers[index] === question.answer) {
-
-            correct++;
-
+        if (percentage >= 90) {
+            grade = "A+";
+            resultMessage = "🏆 Outstanding Performance!";
+        } else if (percentage >= 75) {
+            grade = "A";
+            resultMessage = "🌟 Excellent Work!";
+        } else if (percentage >= 60) {
+            grade = "B";
+            resultMessage = "🎉 Congratulations! You Passed!";
+        } else if (percentage >= 40) {
+            grade = "C";
+            resultMessage = "✅ Passed! Keep Improving!";
         } else {
-
-            wrong++;
-
+            grade = "F";
+            resultMessage = "📚 Keep Practicing!";
         }
-    });
 
-    const percentage = Math.round(
-        (correct / questions.length) * 100
-    );
+        $("resultStatus").textContent =
+            `${resultMessage} | Grade ${grade}`;
 
-    $("resultStudent").textContent =
-        `${student.name} | ${student.subject} | Roll: ${student.roll}`;
+        // Pass threshold: 40%
+        const passed = percentage >= 40;
 
-    $("scorePercentage").textContent =
-        percentage + "%";
+        const resultData = {
+            ...student,
+            date: new Date().toLocaleString("en-IN"),
+            correct,
+            wrong,
+            skipped,
+            total,
+            percentage,
+            grade,
+            passed,
+            autoSubmitted
+        };
 
-    $("correctCount").textContent = correct;
+        // Save latest completed result
+        localStorage.setItem(
+            "exampro_last_result",
+            JSON.stringify(resultData)
+        );
 
-    $("wrongCount").textContent = wrong;
+        clearProgress();
 
-    $("skippedCount").textContent = skipped;
+        renderAnswerReview();
 
-    $("totalScore").textContent =
-        `${correct}/${questions.length}`;
-
-    $("resultStatus").textContent =
-        percentage >= 60
-            ? "🎉 Congratulations! You Passed!"
-            : "📚 Keep Practicing! You Can Improve!";
-
-    $("answerReview").classList.add("hidden");
-
-    $("answerReview").replaceChildren();
-
-    $("answerReviewBtn").textContent =
-        "📋 Review Answers";
-
-    showPanel("result");
-
-    saveExamHistory({
-        name: student.name,
-        roll: student.roll,
-        subject: student.subject,
-        score: correct,
-        total: questions.length,
-        percentage,
-        submittedAt: new Date().toISOString(),
-        autoSubmitted: autoSubmit
-    });
-
-    if (autoSubmit) {
-        alert("⏰ Time is up! Your examination was submitted automatically.");
-    }
-}
-
-/* ==========================================
-   15. REVIEW ANSWERS
-========================================== */
-
-$("answerReviewBtn").addEventListener("click", () => {
-
-    const container = $("answerReview");
-
-    if (!container.classList.contains("hidden")) {
-
-        container.classList.add("hidden");
+        $("answerReview").classList.add("hidden");
 
         $("answerReviewBtn").textContent =
             "📋 Review Answers";
 
-        return;
-    }
-
-    container.replaceChildren();
-
-    questions.forEach((question, index) => {
-
-        const card = document.createElement("div");
-
-        card.className = "review-card";
-
-        const title = document.createElement("h3");
-
-        title.textContent =
-            `Q${index + 1}. ${question.question}`;
-
-        const yourAnswer = document.createElement("p");
-
-        yourAnswer.textContent =
-            "Your Answer: " +
-            (
-                answers[index] === null
-                    ? "Not Answered"
-                    : question.options[answers[index]]
-            );
-
-        const correctAnswer = document.createElement("p");
-
-        correctAnswer.textContent =
-            "Correct Answer: " +
-            question.options[question.answer];
-
-        const status = document.createElement("strong");
-
-        status.textContent =
-            answers[index] === null
-                ? "➖ Skipped"
-                : answers[index] === question.answer
-                    ? "✅ Correct"
-                    : "❌ Incorrect";
-
-        card.append(
-            title,
-            yourAnswer,
-            correctAnswer,
-            status
-        );
-
-        container.appendChild(card);
-    });
-
-    container.classList.remove("hidden");
-
-    $("answerReviewBtn").textContent =
-        "Hide Answer Review";
-});
-
-/* ==========================================
-   16. RESTART EXAM
-========================================== */
-
-$("restartBtn").addEventListener("click", () => {
-
-    clearInterval(timerInterval);
-
-    examActive = false;
-    examSubmitted = false;
-
-    currentQuestion = 0;
-
-    questions = [];
-    answers = [];
-    reviewed = [];
-
-    timeLeft = EXAM_TIME;
-
-    $("registrationForm").reset();
-
-    showPanel("registration");
-});
-
-/* ==========================================
-   17. SAVE EXAM HISTORY
-========================================== */
-
-function saveExamHistory(record) {
-
-    try {
-
-        let history = JSON.parse(
-            localStorage.getItem("exampro_history") || "[]"
-        );
-
-        if (!Array.isArray(history)) {
-            history = [];
+        if (passed) {
+            launchCelebration();
         }
 
-        history.unshift(record);
-
-        history = history.slice(0, 50);
-
-        localStorage.setItem(
-            "exampro_history",
-            JSON.stringify(history)
-        );
-
-    } catch (error) {
-
-        console.warn(
-            "Exam history could not be saved.",
-            error
-        );
+        if (autoSubmitted) {
+            setTimeout(() => {
+                alert("⏰ Time is over! Exam automatically submitted.");
+            }, 200);
+        }
     }
-}
 
-/* ==========================================
-   18. INITIALIZE APP
-========================================== */
+    // =====================================
+    // ANSWER REVIEW
+    // =====================================
 
-function initializeApp() {
+    function renderAnswerReview() {
 
-    loadTheme();
+        const container = $("answerReview");
 
-    showPanel("registration");
+        container.innerHTML = "";
 
-    showWelcomePopup();
+        questions.forEach((question, index) => {
 
-    console.log("ExamPro initialized successfully.");
-}
+            const selected = answers[index];
 
-initializeApp();
+            const isCorrect = selected === question.answer;
+
+            const card = document.createElement("div");
+
+            card.className = "review-card";
+
+            const heading = document.createElement("h3");
+
+            heading.textContent =
+                `Q${index + 1}. ${question.q}`;
+
+            const yourAnswer = document.createElement("p");
+
+            yourAnswer.textContent =
+                "Your Answer: " +
+                (selected === undefined
+                    ? "Not Answered"
+                    : question.options[selected]);
+
+            const correctAnswer = document.createElement("p");
+
+            correctAnswer.textContent =
+                "Correct Answer: " +
+                question.options[question.answer];
+
+            const status = document.createElement("strong");
+
+            status.textContent =
+                selected === undefined
+                    ? "➖ Skipped"
+                    : isCorrect
+                        ? "✅ Correct"
+                        : "❌ Incorrect";
+
+            status.style.color =
+                isCorrect ? "#16a34a" : "#dc2626";
+
+            card.append(
+                heading,
+                yourAnswer,
+                correctAnswer,
+                status
+            );
+
+            container.appendChild(card);
+        });
+    }
+
+    $("answerReviewBtn").addEventListener(
+        "click",
+        () => {
+
+            const review = $("answerReview");
+
+            review.classList.toggle("hidden");
+
+            $("answerReviewBtn").textContent =
+                review.classList.contains("hidden")
+                    ? "📋 Review Answers"
+                    : "✕ Hide Answers";
+        }
+    );
+
+    // =====================================
+    // RESTART EXAM
+    // =====================================
+
+    $("restartBtn").addEventListener("click", () => {
+
+        if (!confirm("Start a new examination?")) {
+            return;
+        }
+
+        clearInterval(timerInterval);
+        clearProgress();
+
+        questions = [];
+        answers = {};
+        reviews = new Set();
+
+        currentQuestion = 0;
+        remainingTime = EXAM_DURATION;
+
+        student = null;
+        examSubmitted = false;
+        endTime = null;
+
+        $("registrationForm").reset();
+
+        showSection("registration");
+    });
+
+    // =====================================
+    // CELEBRATION
+    // =====================================
+
+    function launchCelebration() {
+
+        const emojis = ["🎉", "🎊", "⭐", "🏆", "✨"];
+
+        for (let i = 0; i < 25; i++) {
+
+            const element = document.createElement("span");
+
+            element.textContent =
+                emojis[Math.floor(Math.random() * emojis.length)];
+
+            element.className = "celebration-emoji";
+
+            element.style.left =
+                `${Math.random() * 100}%`;
+
+            element.style.animationDelay =
+                `${Math.random() * 2}s`;
+
+            document.body.appendChild(element);
+
+            setTimeout(() => {
+                element.remove();
+            }, 4500);
+        }
+    }
+
+    // =====================================
+    // DOWNLOAD RESULT
+    // =====================================
+
+    function downloadResult() {
+
+        const raw = localStorage.getItem(
+            "exampro_last_result"
+        );
+
+        if (!raw) {
+            alert("No result is available.");
+            return;
+        }
+
+        const result = JSON.parse(raw);
+
+        const report = [
+            "EXAMPRO - EXAMINATION RESULT",
+            "--------------------------------",
+            `Student: ${result.name}`,
+            `Roll Number: ${result.roll}`,
+            `Subject: ${result.subject}`,
+            `Date: ${result.date}`,
+            "",
+            `Total Questions: ${result.total}`,
+            `Correct Answers: ${result.correct}`,
+            `Wrong Answers: ${result.wrong}`,
+            `Skipped Questions: ${result.skipped}`,
+            `Score: ${result.correct}/${result.total}`,
+            `Percentage: ${result.percentage}%`,
+            `Grade: ${result.grade}`,
+            `Result: ${result.passed ? "PASS" : "FAIL"}`,
+            "",
+            "Designed & Developed by Alok Kumar"
+        ].join("\n");
+
+        const blob = new Blob(
+            [report],
+            { type: "text/plain;charset=utf-8" }
+        );
+
+        const url = URL.createObjectURL(blob);
+
+        const link = document.createElement("a");
+
+        link.href = url;
+        link.download = "ExamPro_Result.txt";
+
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        URL.revokeObjectURL(url);
+    }
+
+    const downloadBtn = document.createElement("button");
+
+    downloadBtn.type = "button";
+    downloadBtn.textContent = "📥 Download Result";
+    downloadBtn.className = "btn primary";
+
+    downloadBtn.addEventListener(
+        "click",
+        downloadResult
+    );
+
+    $("result").querySelector(".result-actions")
+        .appendChild(downloadBtn);
+
+    // =====================================
+    // RESUME SAVED EXAM
+    // =====================================
+
+    function resumeExam() {
+
+        const saved = localStorage.getItem(EXAM_KEY);
+
+        if (!saved) return;
+
+        try {
+
+            const data = JSON.parse(saved);
+
+            if (
+                !data.student ||
+                !Array.isArray(data.questions) ||
+                data.questions.length === 0 ||
+                !Number.isFinite(data.endTime)
+            ) {
+                clearProgress();
+                return;
+            }
+
+            const canResume = confirm(
+                "📚 An unfinished examination was found.\n\n" +
+                "Would you like to resume it?"
+            );
+
+            if (!canResume) {
+                clearProgress();
+                return;
+            }
+
+            student = data.student;
+            questions = data.questions;
+            answers = data.answers || {};
+
+            reviews = new Set(data.reviews || []);
+
+            currentQuestion = Math.min(
+                Math.max(0, data.currentQuestion || 0),
+                questions.length - 1
+            );
+
+            endTime = data.endTime;
+            examSubmitted = false;
+
+            if (Date.now() >= endTime) {
+
+                submitExam(true);
+                return;
+            }
+
+            initializeExam();
+
+        } catch (error) {
+
+            console.error("Resume error:", error);
+            clearProgress();
+        }
+    }
+
+    resumeExam();
+
+    console.log(
+        "%c🎓 EXAMPRO ADVANCED",
+        "font-size:24px;color:#6366f1;font-weight:bold"
+    );
+
+    console.log("Developed by Alok Kumar");
+
+});
