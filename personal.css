@@ -1,728 +1,1384 @@
-<!DOCTYPE html>
-<html lang="en">
+/* ==========================================
+   ALOK KUMAR - PROFESSIONAL PORTFOLIO
+   PREMIUM DEVELOPER THEME
+========================================== */
 
-<head>
+/* GOOGLE FONT */
 
-    <meta charset="UTF-8">
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap');
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
 
-    <meta name="description"
-          content="Alok Kumar - Frontend Developer and Programmer Portfolio">
+/* ==========================================
+   ROOT VARIABLES
+========================================== */
 
-    <title>Alok Kumar | Personal Portfolio</title>
+:root {
+    --bg: #080f1f;
+    --bg-secondary: #0e1930;
 
-    <!-- CSS File -->
-    <link rel="stylesheet" href="style.css">
+    --card: rgba(17, 29, 52, 0.85);
 
-    <!-- Google Analytics: Add your real Measurement ID to activate -->
-    <!--
-    <script async
-      src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX">
-    </script>
+    --text: #f8fafc;
+    --secondary: #a0aec0;
 
-    <script>
-        window.dataLayer = window.dataLayer || [];
+    --primary: #38bdf8;
+    --accent: #818cf8;
 
-        function gtag() {
-            dataLayer.push(arguments);
-        }
+    --border: rgba(148, 163, 184, 0.15);
 
-        gtag('js', new Date());
-        gtag('config', 'G-XXXXXXXXXX');
-    </script>
-    -->
+    --gradient: linear-gradient(
+        135deg,
+        #38bdf8,
+        #6366f1,
+        #818cf8
+    );
 
-</head>
+    --shadow: 0 15px 45px rgba(0, 0, 0, 0.22);
+}
 
-<body>
 
-<!-- =========================
-         HEADER SECTION
-========================= -->
+/* ==========================================
+   LIGHT MODE
+========================================== */
 
-<header>
+body.light {
+    --bg: #f1f5f9;
+    --bg-secondary: #e2e8f0;
 
-    <nav>
+    --card: rgba(255, 255, 255, 0.9);
 
-        <h2 class="logo">
-            Alok<span>.dev</span>
-        </h2>
+    --text: #0f172a;
+    --secondary: #475569;
 
-        <!-- Mobile Menu Button -->
-        <button
-            class="menu-btn"
-            id="menuBtn"
-            aria-label="Toggle navigation">
-            ☰
-        </button>
+    --primary: #0284c7;
+    --accent: #4f46e5;
 
-        <!-- Navigation Links -->
-        <ul id="navLinks">
+    --border: rgba(15, 23, 42, 0.12);
 
-            <li>
-                <a href="#home">Home</a>
-            </li>
+    --gradient: linear-gradient(
+        135deg,
+        #0284c7,
+        #4f46e5
+    );
 
-            <li>
-                <a href="#about">About</a>
-            </li>
+    --shadow: 0 12px 35px rgba(15, 23, 42, 0.08);
+}
 
-            <li>
-                <a href="#skills">Technical Skills</a>
-            </li>
 
-            <li>
-                <a href="#core-subjects">Core Subjects</a>
-            </li>
+/* ==========================================
+   GLOBAL RESET
+========================================== */
 
-            <li>
-                <a href="#projects">Projects</a>
-            </li>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-            <li>
-                <a href="#contact">Contact</a>
-            </li>
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
 
-        </ul>
+body {
+    min-width: 320px;
 
-        <!-- Dark / Light Mode -->
-        <button
-            id="themeBtn"
-            class="theme-btn"
-            aria-label="Toggle theme">
-            🌙
-        </button>
+    background: var(--bg);
+    color: var(--text);
 
-    </nav>
+    font-family: 'Inter', sans-serif;
 
-</header>
+    overflow-x: hidden;
 
+    transition:
+        background 0.4s ease,
+        color 0.4s ease;
+}
 
-<!-- =========================
-         HOME SECTION
-========================= -->
+body::before {
+    content: "";
 
-<section id="home" class="hero">
+    position: fixed;
+    inset: 0;
+
+    background:
+        radial-gradient(
+            circle at 20% 20%,
+            rgba(56, 189, 248, 0.09),
+            transparent 35%
+        ),
+
+        radial-gradient(
+            circle at 80% 70%,
+            rgba(99, 102, 241, 0.10),
+            transparent 40%
+        );
+
+    pointer-events: none;
+    z-index: -1;
+
+    animation: backgroundMove 12s ease-in-out infinite alternate;
+}
 
-    <div class="hero-content">
+@keyframes backgroundMove {
+    from {
+        transform: translate3d(-20px, 0, 0);
+    }
 
-        <p class="hello">
-            Hello, I'm
-        </p>
+    to {
+        transform: translate3d(20px, -25px, 0);
+    }
+}
 
-        <h1>
-            Alok <span>Kumar</span>
-        </h1>
+a {
+    text-decoration: none;
+    color: inherit;
+}
 
-        <h2>
-            I'm a <span id="typing"></span>
-        </h2>
+button,
+input,
+textarea {
+    font: inherit;
+}
 
-        <p>
-            Passionate Frontend Developer and Programmer.
-            I enjoy building modern, responsive and
-            user-friendly websites using HTML, CSS
-            and JavaScript.
-        </p>
+button {
+    cursor: pointer;
+}
 
-        <div class="hero-buttons">
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 4px;
+}
 
-            <a href="#projects" class="btn">
-                View My Projects
-            </a>
+::selection {
+    background: var(--primary);
+    color: #06121f;
+}
 
-            <a
-                href="resume.pdf"
-                download
-                class="btn secondary-btn">
-                Download Resume
-            </a>
 
-        </div>
+/* ==========================================
+   HEADER / NAVBAR
+========================================== */
 
-    </div>
+header {
+    position: sticky;
+    top: 0;
 
-    <!-- Profile Image -->
+    width: 100%;
+    z-index: 1000;
 
-    <div class="hero-image">
+    background: var(--card);
 
-        <img
-            src="profile.jpg"
-            alt="Alok Kumar Profile Photo">
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
 
-    </div>
+    border-bottom: 1px solid var(--border);
+}
 
-</section>
+nav {
+    max-width: 1350px;
+    margin: auto;
 
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
 
-<!-- =========================
-         ABOUT ME SECTION
-========================= -->
+    gap: 24px;
 
-<section id="about" class="section reveal">
+    padding: 20px 5%;
+}
 
-    <h2 class="section-title">
-        About <span>Me</span>
-    </h2>
+.logo {
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: -1px;
 
-    <div class="about-box">
+    white-space: nowrap;
+}
 
-        <h3>
-            Frontend Developer & Programmer
-        </h3>
+.logo span {
+    color: var(--primary);
+}
 
-        <p>
-            Hello! My name is Alok Kumar.
-            I am a B.Tech student at LNCT, Jabalpur.
+nav ul {
+    display: flex;
+    align-items: center;
 
-            I am passionate about Web Development,
-            Data Structures and Algorithms,
-            Object-Oriented Programming,
-            Database Management Systems
-            and Computer Science fundamentals.
+    gap: 25px;
+    list-style: none;
+}
 
-            I enjoy solving programming problems
-            and creating interactive websites.
+nav ul li a {
+    font-size: 14px;
+    font-weight: 600;
 
-            My goal is to become a professional
-            Software Developer.
-        </p>
+    color: var(--secondary);
 
-        <div class="about-info">
+    position: relative;
 
-            <p>
-                <strong>Name:</strong>
-                Alok Kumar
-            </p>
+    transition: color 0.3s ease;
+}
 
-            <p>
-                <strong>Location:</strong>
-                Patna, Bihar
-            </p>
+nav ul li a::after {
+    content: "";
 
-            <p>
-                <strong>College:</strong>
-                LNCT, Jabalpur
-            </p>
+    position: absolute;
+    left: 0;
+    bottom: -7px;
 
-            <p>
-                <strong>Course:</strong>
-                B.Tech
-            </p>
+    width: 0;
+    height: 2px;
 
-            <p>
-                <strong>Batch:</strong>
-                2024 - 2028
-            </p>
+    background: var(--primary);
 
-            <p>
-                <strong>Interest:</strong>
-                Software Development
-            </p>
+    transition: width 0.3s ease;
+}
 
-        </div>
+nav ul li a:hover {
+    color: var(--primary);
+}
 
-    </div>
+nav ul li a:hover::after {
+    width: 100%;
+}
 
-</section>
+.theme-btn,
+.menu-btn {
+    border: 1px solid var(--border);
 
+    background: var(--card);
+    color: var(--text);
 
-<!-- =========================
-       TECHNICAL SKILLS
-========================= -->
+    padding: 9px 12px;
+    border-radius: 10px;
 
-<section id="skills" class="section reveal">
+    font-size: 22px;
 
-    <h2 class="section-title">
-        Technical <span>Skills</span>
-    </h2>
+    transition: 0.3s;
+}
 
-    <div class="technical-container">
+.theme-btn:hover,
+.menu-btn:hover {
+    border-color: var(--primary);
+    transform: translateY(-3px);
+}
 
-        <!-- C Programming -->
-        <div class="technical-card">
+.menu-btn {
+    display: none;
+}
 
-            <span>💻</span>
 
-            <h3>
-                C Programming
-            </h3>
+/* ==========================================
+   HERO SECTION
+========================================== */
 
-        </div>
+.hero {
+    max-width: 1350px;
+    min-height: 85vh;
 
-        <!-- C++ -->
-        <div class="technical-card">
+    margin: auto;
+    padding: 100px 6%;
 
-            <span>⚡</span>
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
 
-            <h3>
-                C++ Programming
-            </h3>
+    gap: 55px;
+}
 
-        </div>
+.hero-content {
+    flex: 1;
 
-        <!-- DSA -->
-        <div class="technical-card">
+    animation: slideFromLeft 1s ease both;
+}
 
-            <span>🧠</span>
+.hello {
+    display: inline-block;
 
-            <h3>
-                Data Structures & Algorithms
-            </h3>
+    color: var(--primary);
 
-        </div>
+    font-size: 21px;
+    font-weight: 600;
 
-        <!-- Web Development -->
-        <div class="technical-card">
+    margin-bottom: 15px;
+}
 
-            <span>🌐</span>
+.hero h1 {
+    font-size: clamp(40px, 5vw, 72px);
+    font-weight: 800;
 
-            <h3>
-                Web Development
-            </h3>
+    letter-spacing: -2px;
+    line-height: 1.2;
 
-        </div>
+    margin-bottom: 20px;
+}
 
-        <!-- HTML -->
-        <div class="technical-card">
+.hero h1 span {
+    background: var(--gradient);
 
-            <span>🟠</span>
+    color: transparent;
 
-            <h3>
-                HTML
-            </h3>
+    background-clip: text;
+    -webkit-background-clip: text;
+}
 
-        </div>
+.hero h2 {
+    font-size: clamp(22px, 3vw, 32px);
 
-        <!-- CSS -->
-        <div class="technical-card">
+    font-weight: 700;
+    margin-bottom: 25px;
+}
 
-            <span>🎨</span>
+#typing {
+    color: var(--primary);
 
-            <h3>
-                CSS
-            </h3>
+    border-right: 3px solid var(--primary);
 
-        </div>
+    padding-right: 5px;
 
-        <!-- JavaScript -->
-        <div class="technical-card">
+    animation: cursorBlink 0.8s infinite;
+}
 
-            <span>🟨</span>
+@keyframes cursorBlink {
+    50% {
+        border-color: transparent;
+    }
+}
 
-            <h3>
-                JavaScript
-            </h3>
+.hero-content > p:last-of-type {
+    max-width: 600px;
 
-        </div>
+    color: var(--secondary);
 
-        <!-- PHP -->
-        <div class="technical-card">
+    font-size: 16px;
+    line-height: 1.9;
+}
 
-            <span>🐘</span>
+.hero-buttons {
+    display: flex;
+    align-items: center;
 
-            <h3>
-                PHP
-            </h3>
+    flex-wrap: wrap;
+    gap: 18px;
 
-        </div>
+    margin-top: 32px;
+}
 
-    </div>
 
-</section>
+/* ==========================================
+   BUTTONS
+========================================== */
 
+.btn {
+    display: inline-flex;
 
-<!-- =========================
-       CORE CS SUBJECTS
-========================= -->
+    align-items: center;
+    justify-content: center;
 
-<section id="core-subjects" class="section reveal">
+    padding: 13px 27px;
 
-    <h2 class="section-title">
-        Core <span>CS Subjects</span>
-    </h2>
+    min-height: 48px;
 
-    <div class="core-container">
+    border: 2px solid transparent;
+    border-radius: 10px;
 
-        <!-- OOPs -->
+    background: var(--gradient);
 
-        <div class="core-card">
+    color: white;
 
-            <div class="core-icon">
-                💻
-            </div>
+    font-weight: 700;
+    font-size: 14px;
 
-            <h3>OOPs</h3>
+    box-shadow: 0 8px 25px rgba(56, 189, 248, 0.13);
 
-            <p>
-                Object-Oriented Programming
-            </p>
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
 
-            <span>
-                Classes, Objects, Inheritance,
-                Encapsulation, Abstraction,
-                Polymorphism
-            </span>
+.btn:hover {
+    transform: translateY(-5px);
 
-        </div>
+    box-shadow: 0 12px 30px rgba(56, 189, 248, 0.28);
+}
 
-        <!-- DBMS -->
+.secondary-btn {
+    background: transparent;
 
-        <div class="core-card">
+    color: var(--primary);
 
-            <div class="core-icon">
-                🗄️
-            </div>
+    border-color: var(--primary);
 
-            <h3>DBMS</h3>
+    box-shadow: none;
+}
 
-            <p>
-                Database Management System
-            </p>
+.secondary-btn:hover {
+    background: rgba(56, 189, 248, 0.08);
+}
 
-            <span>
-                SQL, Joins, Normalization,
-                Keys, Transactions
-            </span>
 
-        </div>
+/* ==========================================
+   HERO IMAGE
+========================================== */
 
-        <!-- Operating System -->
+.hero-image {
+    flex: 1;
 
-        <div class="core-card">
+    display: flex;
+    justify-content: center;
+    align-items: center;
 
-            <div class="core-icon">
-                ⚙️
-            </div>
+    animation: slideFromRight 1s ease both;
+}
 
-            <h3>
-                Operating System
-            </h3>
+.hero-image img {
+    width: min(360px, 100%);
 
-            <p>
-                Operating Systems
-            </p>
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
 
-            <span>
-                Process Management,
-                Threads, CPU Scheduling,
-                Deadlocks, Memory Management
-            </span>
+    border-radius: 50%;
 
-        </div>
+    border: 5px solid var(--primary);
 
-        <!-- Computer Networks -->
+    box-shadow:
+        0 0 25px rgba(56, 189, 248, 0.25),
+        0 0 65px rgba(99, 102, 241, 0.15);
 
-        <div class="core-card">
+    animation:
+        floatImage 5s ease-in-out infinite,
+        imageGlow 4s ease-in-out infinite alternate;
 
-            <div class="core-icon">
-                🌐
-            </div>
+    transition: transform 0.4s;
+}
 
-            <h3>
-                Computer Networks
-            </h3>
+.hero-image img:hover {
+    transform: scale(1.04);
+}
 
-            <p>
-                Networking Fundamentals
-            </p>
+@keyframes floatImage {
+    0%, 100% {
+        translate: 0 0;
+    }
 
-            <span>
-                OSI Model, TCP/IP,
-                HTTP, DNS,
-                IP Addressing
-            </span>
+    50% {
+        translate: 0 -18px;
+    }
+}
 
-        </div>
+@keyframes imageGlow {
+    from {
+        box-shadow:
+            0 0 20px rgba(56, 189, 248, 0.2),
+            0 0 40px rgba(99, 102, 241, 0.1);
+    }
 
-    </div>
+    to {
+        box-shadow:
+            0 0 35px rgba(56, 189, 248, 0.45),
+            0 0 75px rgba(99, 102, 241, 0.25);
+    }
+}
 
-</section>
 
+/* ==========================================
+   COMMON SECTION DESIGN
+========================================== */
 
-<!-- =========================
-         PROJECTS SECTION
-========================= -->
+.section {
+    max-width: 1350px;
 
-<section id="projects" class="section reveal">
+    margin: auto;
+    padding: 100px 6%;
+}
 
-    <h2 class="section-title">
-        My <span>Projects</span>
-    </h2>
+.section-title {
+    font-size: clamp(29px, 4vw, 40px);
 
-    <div class="projects-container">
+    font-weight: 800;
+    text-align: center;
 
-        <!-- Project 1 -->
+    letter-spacing: -1px;
 
-        <div class="project-card">
+    margin-bottom: 55px;
+}
 
-            <div class="project-icon">
-                🎓
-            </div>
+.section-title span {
+    color: var(--primary);
+}
 
-            <h3>
-                Student Management System
-            </h3>
+.section-title::after {
+    content: "";
 
-            <p>
-                A web application designed
-                to manage student records,
-                details and information.
-            </p>
+    display: block;
 
-            <p class="tech">
-                HTML | CSS | JavaScript
-            </p>
+    width: 75px;
+    height: 4px;
 
-            <a
-                href="student-management/index.html"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn">
+    margin: 15px auto 0;
 
-                Live Demo
+    border-radius: 10px;
 
-            </a>
+    background: var(--gradient);
+}
 
-        </div>
 
-        <!-- Project 2 -->
+/* ==========================================
+   ABOUT SECTION
+========================================== */
 
-        <div class="project-card">
+.about-box {
+    background: var(--card);
 
-            <div class="project-icon">
-                📝
-            </div>
+    border: 1px solid var(--border);
+    border-radius: 20px;
 
-            <h3>
-                Online Examination System
-            </h3>
+    padding: 45px;
 
-            <p>
-                An interactive online examination
-                platform with quiz questions,
-                timer and result display.
-            </p>
+    box-shadow: var(--shadow);
 
-            <p class="tech">
-                HTML | CSS | JavaScript
-            </p>
+    transition: 0.4s;
+}
 
-            <a
-                href="online-examination/index.html"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn">
+.about-box:hover {
+    border-color: var(--primary);
 
-                Live Demo
+    transform: translateY(-5px);
+}
 
-            </a>
+.about-box h3 {
+    color: var(--primary);
 
-        </div>
+    font-size: 24px;
+    margin-bottom: 20px;
+}
 
-        <!-- Project 3 -->
+.about-box > p {
+    color: var(--secondary);
 
-        <div class="project-card">
+    font-size: 16px;
+    line-height: 2;
+}
 
-            <div class="project-icon">
-                🌐
-            </div>
+.about-info {
+    display: grid;
 
-            <h3>
-                Personal Portfolio Website
-            </h3>
+    grid-template-columns: repeat(2, 1fr);
 
-            <p>
-                A modern and responsive
-                personal portfolio website
-                showcasing my skills,
-                projects and education.
-            </p>
+    gap: 20px;
 
-            <p class="tech">
-                HTML | CSS | JavaScript
-            </p>
+    margin-top: 30px;
+}
 
-            <a
-                href="#home"
-                class="btn">
+.about-info p {
+    padding: 15px;
 
-                View Project
+    background: rgba(56, 189, 248, 0.05);
 
-            </a>
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
 
-        </div>
+.about-info strong {
+    color: var(--primary);
+}
 
-    </div>
 
-</section>
+/* ==========================================
+   TECHNICAL SKILLS
+========================================== */
 
+.technical-container {
+    display: grid;
 
-<!-- =========================
-         CONTACT SECTION
-========================= -->
+    grid-template-columns: repeat(4, minmax(0, 1fr));
 
-<section id="contact" class="section reveal">
+    gap: 25px;
+}
 
-    <h2 class="section-title">
-        Contact <span>Me</span>
-    </h2>
+.technical-card {
+    position: relative;
 
-    <div class="contact-container">
+    min-height: 170px;
 
-        <form id="contactForm">
+    display: flex;
+    flex-direction: column;
 
-            <input
-                type="text"
-                id="name"
-                name="name"
-                placeholder="Enter Your Name"
-                autocomplete="name"
-                required>
+    align-items: center;
+    justify-content: center;
 
-            <input
-                type="email"
-                id="email"
-                name="email"
-                placeholder="Enter Your Email"
-                autocomplete="email"
-                required>
+    padding: 30px 20px;
 
-            <textarea
-                id="message"
-                name="message"
-                rows="6"
-                placeholder="Enter Your Message"
-                required></textarea>
+    background: var(--card);
 
-            <button
-                type="submit"
-                class="btn">
+    border: 1px solid var(--border);
+    border-radius: 18px;
 
-                Send Message
+    text-align: center;
 
-            </button>
+    box-shadow: var(--shadow);
 
-        </form>
+    transition:
+        transform 0.4s ease,
+        border-color 0.4s ease,
+        box-shadow 0.4s ease;
 
-    </div>
+    overflow: hidden;
+}
 
-</section>
+.technical-card::before {
+    content: "";
 
+    position: absolute;
+    inset: 0;
 
-<!-- =========================
-         FOOTER SECTION
-========================= -->
+    background: linear-gradient(
+        135deg,
+        rgba(56, 189, 248, 0.09),
+        rgba(99, 102, 241, 0.08)
+    );
 
-<footer>
+    opacity: 0;
 
-    <p>
-        © 2026 Alok Kumar |
-        All Rights Reserved
-    </p>
+    transition: opacity 0.4s;
+}
 
-    <p>
-        Designed & Developed by
-        Alok Kumar ❤️
-    </p>
+.technical-card:hover {
+    transform: translateY(-12px);
 
-    <p>
-        Built using HTML, CSS & JavaScript
-    </p>
+    border-color: var(--primary);
 
-</footer>
+    box-shadow:
+        0 15px 35px rgba(56, 189, 248, 0.15);
+}
 
+.technical-card:hover::before {
+    opacity: 1;
+}
 
-<!-- =========================
-         CHATBOT SECTION
-========================= -->
+.technical-card span {
+    position: relative;
 
-<div class="chatbot">
+    font-size: 45px;
 
-    <!-- Chatbot Open Button -->
+    margin-bottom: 20px;
 
-    <button
-        id="chatToggle"
-        class="chat-toggle"
-        aria-label="Open chatbot">
+    transition: transform 0.4s;
+}
 
-        🤖
+.technical-card:hover span {
+    transform: scale(1.18) rotate(-5deg);
+}
 
-    </button>
+.technical-card h3 {
+    position: relative;
 
-    <!-- Chatbot Box -->
+    font-size: 17px;
+    font-weight: 700;
 
-    <div
-        id="chatBox"
-        class="chat-box">
+    transition: color 0.3s;
+}
 
-        <div class="chat-header">
+.technical-card:hover h3 {
+    color: var(--primary);
+}
 
-            <h3>
-                Alok's Assistant
-            </h3>
 
-            <button
-                id="closeChat"
-                aria-label="Close chatbot">
+/* ==========================================
+   CORE COMPUTER SCIENCE SUBJECTS
+========================================== */
 
-                ✖
+.core-container {
+    display: grid;
 
-            </button>
+    grid-template-columns: repeat(4, minmax(0, 1fr));
 
-        </div>
+    gap: 25px;
+}
 
-        <!-- Chat Messages -->
+.core-card {
+    position: relative;
 
-        <div
-            id="chatMessages"
-            class="chat-messages"
-            aria-live="polite">
+    padding: 35px 23px;
 
-            <p class="bot-message">
-                Hello! 👋
+    background: var(--card);
 
-                Welcome to Alok Kumar's Portfolio.
+    border: 1px solid var(--border);
+    border-radius: 20px;
 
-                Ask me about his skills,
-                projects, education or
-                core computer science subjects.
-            </p>
+    text-align: center;
 
-        </div>
+    box-shadow: var(--shadow);
 
-        <!-- Chat Input -->
+    transition: 0.4s ease;
 
-        <div class="chat-input">
+    overflow: hidden;
+}
 
-            <input
-                type="text"
-                id="chatInput"
-                placeholder="Type your question..."
-                aria-label="Chat question">
+.core-card::after {
+    content: "";
 
-            <button
-                id="sendChat"
-                aria-label="Send message">
+    position: absolute;
 
-                ➤
+    left: 0;
+    bottom: 0;
 
-            </button>
+    width: 100%;
+    height: 4px;
 
-        </div>
+    background: var(--gradient);
 
-    </div>
+    transform: scaleX(0);
 
-</div>
+    transition: transform 0.4s;
+}
 
+.core-card:hover {
+    transform: translateY(-12px);
 
-<!-- =========================
-         JAVASCRIPT FILE
-========================= -->
+    border-color: var(--primary);
 
-<script src="script.js"></script>
+    box-shadow:
+        0 15px 40px rgba(56, 189, 248, 0.15);
+}
 
-</body>
-</html>
+.core-card:hover::after {
+    transform: scaleX(1);
+}
+
+.core-icon {
+    font-size: 48px;
+
+    margin-bottom: 22px;
+
+    transition: transform 0.4s;
+}
+
+.core-card:hover .core-icon {
+    transform: scale(1.2);
+}
+
+.core-card h3 {
+    color: var(--primary);
+
+    font-size: 21px;
+
+    margin-bottom: 15px;
+}
+
+.core-card p {
+    font-size: 14px;
+
+    font-weight: 600;
+
+    margin-bottom: 18px;
+}
+
+.core-card span {
+    display: block;
+
+    color: var(--secondary);
+
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+
+/* ==========================================
+   PROJECT SECTION
+========================================== */
+
+.projects-container {
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 30px;
+}
+
+.project-card {
+    position: relative;
+
+    padding: 40px 30px;
+
+    background: var(--card);
+
+    border: 1px solid var(--border);
+    border-radius: 20px;
+
+    overflow: hidden;
+
+    text-align: center;
+
+    box-shadow: var(--shadow);
+
+    transition:
+        transform 0.4s ease,
+        border-color 0.4s ease,
+        box-shadow 0.4s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-12px);
+
+    border-color: var(--primary);
+
+    box-shadow:
+        0 20px 45px rgba(56, 189, 248, 0.15);
+}
+
+.project-icon {
+    font-size: 55px;
+
+    margin-bottom: 25px;
+
+    transition: transform 0.4s;
+}
+
+.project-card:hover .project-icon {
+    transform: translateY(-8px) scale(1.1);
+}
+
+.project-card h3 {
+    font-size: 21px;
+    margin-bottom: 20px;
+}
+
+.project-card p {
+    color: var(--secondary);
+
+    font-size: 14px;
+    line-height: 1.9;
+
+    margin-bottom: 20px;
+}
+
+.project-card .tech {
+    color: var(--primary);
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.project-card .btn {
+    margin-top: 10px;
+}
+
+
+/* ==========================================
+   CONTACT SECTION
+========================================== */
+
+.contact-container {
+    max-width: 720px;
+
+    margin: auto;
+
+    padding: 40px;
+
+    background: var(--card);
+
+    border: 1px solid var(--border);
+    border-radius: 20px;
+
+    box-shadow: var(--shadow);
+}
+
+#contactForm {
+    display: flex;
+    flex-direction: column;
+
+    gap: 20px;
+}
+
+#contactForm input,
+#contactForm textarea {
+    width: 100%;
+
+    padding: 16px 18px;
+
+    background: var(--bg-secondary);
+
+    color: var(--text);
+
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    outline: none;
+
+    transition:
+        border-color 0.3s,
+        box-shadow 0.3s;
+}
+
+#contactForm input::placeholder,
+#contactForm textarea::placeholder {
+    color: var(--secondary);
+}
+
+#contactForm input:focus,
+#contactForm textarea:focus {
+    border-color: var(--primary);
+
+    box-shadow:
+        0 0 0 3px rgba(56, 189, 248, 0.1);
+}
+
+#contactForm textarea {
+    resize: vertical;
+    min-height: 150px;
+}
+
+#contactForm .btn {
+    width: 100%;
+}
+
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+footer {
+    background: var(--bg-secondary);
+
+    border-top: 1px solid var(--border);
+
+    text-align: center;
+
+    padding: 35px 20px;
+}
+
+footer p {
+    color: var(--secondary);
+
+    font-size: 14px;
+
+    line-height: 2;
+}
+
+
+/* ==========================================
+   CHATBOT DESIGN
+========================================== */
+
+.chatbot {
+    position: fixed;
+
+    bottom: 25px;
+    right: 25px;
+
+    z-index: 2000;
+}
+
+.chat-toggle {
+    width: 65px;
+    height: 65px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: var(--gradient);
+
+    color: white;
+
+    font-size: 28px;
+
+    box-shadow:
+        0 8px 30px rgba(56, 189, 248, 0.35);
+
+    transition: transform 0.3s;
+}
+
+.chat-toggle:hover {
+    transform: scale(1.1);
+}
+
+.chat-box {
+    display: none;
+
+    width: min(350px, calc(100vw - 40px));
+    height: 440px;
+    max-height: 70vh;
+
+    margin-bottom: 15px;
+
+    background: var(--card);
+
+    border: 1px solid var(--border);
+    border-radius: 18px;
+
+    box-shadow:
+        0 15px 45px rgba(0, 0, 0, 0.25);
+
+    overflow: hidden;
+
+    flex-direction: column;
+}
+
+.chat-box.open {
+    display: flex;
+
+    animation: chatOpen 0.3s ease;
+}
+
+.chat-header {
+    padding: 18px;
+
+    background: var(--gradient);
+
+    color: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.chat-header h3 {
+    font-size: 17px;
+}
+
+.chat-header button {
+    color: white;
+
+    border: none;
+    background: transparent;
+
+    font-size: 20px;
+}
+
+.chat-messages {
+    flex: 1;
+
+    overflow-y: auto;
+
+    padding: 18px;
+}
+
+.chat-messages p {
+    padding: 12px 15px;
+
+    margin-bottom: 12px;
+
+    border-radius: 12px;
+
+    font-size: 13px;
+    line-height: 1.7;
+
+    overflow-wrap: anywhere;
+}
+
+.bot-message {
+    background: var(--bg-secondary);
+
+    color: var(--text);
+}
+
+.user-message {
+    background: var(--primary);
+
+    color: #07111f;
+}
+
+.chat-input {
+    display: flex;
+
+    gap: 10px;
+
+    padding: 12px;
+
+    border-top: 1px solid var(--border);
+}
+
+.chat-input input {
+    flex: 1;
+    min-width: 0;
+
+    padding: 12px;
+
+    background: var(--bg-secondary);
+
+    color: var(--text);
+
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.chat-input button {
+    padding: 10px 15px;
+
+    border: none;
+    border-radius: 8px;
+
+    background: var(--primary);
+    color: #07111f;
+
+    font-size: 18px;
+}
+
+
+/* ==========================================
+   SCROLL REVEAL ANIMATION
+========================================== */
+
+.reveal {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.reveal:not(.active) {
+    animation: none;
+}
+
+.reveal.active {
+    animation: revealUp 0.8s ease both;
+}
+
+
+/* ==========================================
+   KEYFRAME ANIMATIONS
+========================================== */
+
+@keyframes slideFromLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-60px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideFromRight {
+    from {
+        opacity: 0;
+        transform: translateX(60px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes revealUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes chatOpen {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+/* TABLET */
+
+@media (max-width: 1100px) {
+
+    nav {
+        gap: 15px;
+    }
+
+    nav ul {
+        gap: 13px;
+    }
+
+    nav ul li a {
+        font-size: 12px;
+    }
+
+    .technical-container,
+    .core-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .projects-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+
+    nav {
+        flex-wrap: wrap;
+    }
+
+    .menu-btn {
+        display: block;
+        margin-left: auto;
+    }
+
+    nav ul {
+        display: none;
+
+        order: 4;
+
+        width: 100%;
+
+        flex-direction: column;
+        align-items: flex-start;
+
+        gap: 20px;
+
+        padding: 20px 0;
+    }
+
+    nav ul.show {
+        display: flex;
+    }
+
+    nav ul li a {
+        font-size: 15px;
+    }
+
+    .hero {
+        flex-direction: column-reverse;
+
+        text-align: center;
+
+        min-height: auto;
+
+        padding: 70px 6%;
+
+        gap: 45px;
+    }
+
+    .hero h1 {
+        letter-spacing: -1px;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .hero-image img {
+        max-width: 250px;
+    }
+
+    .section {
+        padding: 70px 6%;
+    }
+
+    .about-box {
+        padding: 28px;
+    }
+
+    .about-info {
+        grid-template-columns: 1fr;
+    }
+
+    .technical-container,
+    .core-container,
+    .projects-container {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-container {
+        padding: 25px;
+    }
+
+}
+
+
+/* SMALL MOBILE */
+
+@media (max-width: 400px) {
+
+    .logo {
+        font-size: 22px;
+    }
+
+    .hero h1 {
+        font-size: 37px;
+    }
+
+    .hero h2 {
+        font-size: 20px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+    }
+
+    .hero-buttons .btn {
+        width: 100%;
+    }
+
+    .chatbot {
+        right: 15px;
+        bottom: 15px;
+    }
+
+}
+
+
+/* ==========================================
+   REDUCED MOTION SUPPORT
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+}
+/* Active Navigation Link */
+
+nav ul li a.active-link {
+    color: var(--primary);
+}
+
+nav ul li a.active-link::after {
+    width: 100%;
+}
+
+/* Hide scroll-to-top when inactive */
+
+button[hidden] {
+    display: none !important;
+}
+
+/* Chatbot suggestions */
+
+.quick-questions button {
+    transition: 0.3s ease;
+}
+
+.quick-questions button:hover {
+    color: var(--primary) !important;
+    border-color: var(--primary) !important;
+    transform: translateY(-2px);
+}
