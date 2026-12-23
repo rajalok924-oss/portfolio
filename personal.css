@@ -435,7 +435,9 @@ nav ul li a:hover::after {
 }
 
 .hero-image img {
+   
     width: min(360px, 100%);
+   height:320px
 
     aspect-ratio: 1 / 1;
     object-fit: cover;
