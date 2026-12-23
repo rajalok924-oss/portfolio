@@ -3,9 +3,18 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet"href="mange.css"/>
-    <title>Student Management System</title>
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Professional Student Management System Dashboard">
+
+    <meta name="author" content="Alok Kumar">
+
+    <title>EduAdmin Pro | Student Management System</title>
+
+    <link rel="stylesheet" href="mange.css">
 
 </head>
 
@@ -13,293 +22,521 @@
 
 <div class="app">
 
-    <!-- Sidebar -->
+    <!-- ================= SIDEBAR ================= -->
 
-    <aside class="sidebar">
+    <aside class="sidebar" id="sidebar">
 
-        <div class="logo">
-            🎓 Edu<span>Admin</span>
+        <div class="sidebar-header">
+
+            <div class="logo">
+                🎓 Edu<span>Admin</span>
+            </div>
+
+            <p class="logo-subtitle">
+                Management Portal
+            </p>
+
         </div>
 
-        <nav>
+        <nav class="sidebar-nav" aria-label="Main Navigation">
+
+            <p class="menu-title">MAIN MENU</p>
+
             <a href="#dashboard" class="nav-link active">
-                📊 Dashboard
+                <span>📊</span>
+                Dashboard
             </a>
 
             <a href="#students" class="nav-link">
-                👨‍🎓 Students
+                <span>👨‍🎓</span>
+                Students
             </a>
 
             <a href="#attendance" class="nav-link">
-                📅 Attendance
+                <span>📅</span>
+                Attendance
             </a>
 
             <a href="#marks" class="nav-link">
-                📝 Marks
+                <span>📝</span>
+                Marks & Results
             </a>
+
+            <p class="menu-title">MANAGEMENT</p>
+
+            <a href="#admission" class="nav-link">
+                <span>🎓</span>
+                Admissions
+            </a>
+
+            <a href="#fees" class="nav-link">
+                <span>💰</span>
+                Fees Management
+            </a>
+
+            <a href="#notices" class="nav-link">
+                <span>📢</span>
+                Notice Board
+            </a>
+
+            <p class="menu-title">SYSTEM</p>
+
+            <a href="#settings" class="nav-link">
+                <span>⚙️</span>
+                Settings
+            </a>
+
         </nav>
 
         <div class="sidebar-footer">
-            <p>Made by Alok Kumar</p>
-            <small>B.Tech CSE Project</small>
+
+            <div class="developer-info">
+
+                <div class="developer-avatar">
+                    AK
+                </div>
+
+                <div>
+                    <h4>Alok Kumar</h4>
+                    <small>Project Developer</small>
+                </div>
+
+            </div>
+
+            <p>B.Tech CSE Project</p>
+
         </div>
 
     </aside>
 
-    <!-- Main Content -->
 
-    <main class="main-content">
+    <!-- ================= MAIN ================= -->
 
-        <!-- Header -->
+    <div class="main-wrapper">
+
+        <!-- TOP NAVBAR -->
 
         <header class="topbar">
 
-            <div>
-                <h1>Student Management System</h1>
-                <p>Manage student records efficiently</p>
+            <div class="topbar-left">
+
+                <button
+                    id="menuToggle"
+                    class="icon-btn"
+                    type="button"
+                    aria-label="Toggle sidebar"
+                    aria-expanded="false"
+                    aria-controls="sidebar">
+                    ☰
+                </button>
+
+                <div>
+
+                    <h1>Student Management System</h1>
+
+                    <p>
+                        Welcome to EduAdmin Pro
+                    </p>
+
+                </div>
+
             </div>
 
-            <button id="themeToggle" class="theme-btn">
-                🌙
-            </button>
+            <div class="topbar-right">
+
+                <span id="currentDate"></span>
+
+                <button
+                    id="themeToggle"
+                    class="icon-btn"
+                    type="button"
+                    aria-label="Toggle dark mode">
+                    🌙
+                </button>
+
+                <div class="admin-profile">
+
+                    <div class="admin-avatar">
+                        AD
+                    </div>
+
+                    <div>
+                        <strong>Administrator</strong>
+                        <small>Admin Panel</small>
+                    </div>
+
+                </div>
+
+            </div>
 
         </header>
 
-        <!-- Dashboard -->
 
-        <section id="dashboard" class="section">
+        <!-- ================= CONTENT ================= -->
 
-            <h2>Dashboard Overview</h2>
+        <main class="main-content">
 
-            <div class="stats-grid">
 
-                <div class="stat-card">
-                    <div class="stat-icon">👨‍🎓</div>
-                    <h3>Total Students</h3>
-                    <p id="totalStudents">0</p>
+            <!-- DASHBOARD -->
+
+            <section id="dashboard" class="section active-section">
+
+                <div class="page-header">
+
+                    <div>
+                        <h2>Dashboard Overview</h2>
+                        <p>
+                            Monitor your institution's student records.
+                        </p>
+                    </div>
+
+                    <button
+                        class="primary-btn"
+                        id="dashboardAddStudent"
+                        type="button">
+                        + Add New Student
+                    </button>
+
                 </div>
 
-                <div class="stat-card">
-                    <div class="stat-icon">✅</div>
-                    <h3>Present Students</h3>
-                    <p id="presentStudents">0</p>
+
+                <!-- STATISTICS -->
+
+                <div class="stats-grid">
+
+                    <article class="stat-card primary-card">
+
+                        <div class="stat-icon">
+                            👨‍🎓
+                        </div>
+
+                        <div class="stat-info">
+
+                            <h3>Total Students</h3>
+
+                            <p id="totalStudents">0</p>
+
+                            <small>Registered Students</small>
+
+                        </div>
+
+                    </article>
+
+
+                    <article class="stat-card success-card">
+
+                        <div class="stat-icon">
+                            ✅
+                        </div>
+
+                        <div class="stat-info">
+
+                            <h3>Present Students</h3>
+
+                            <p id="presentStudents">0</p>
+
+                            <small>Today's Attendance</small>
+
+                        </div>
+
+                    </article>
+
+
+                    <article class="stat-card danger-card">
+
+                        <div class="stat-icon">
+                            ❌
+                        </div>
+
+                        <div class="stat-info">
+
+                            <h3>Absent Students</h3>
+
+                            <p id="absentStudents">0</p>
+
+                            <small>Today's Absentees</small>
+
+                        </div>
+
+                    </article>
+
+
+                    <article class="stat-card warning-card">
+
+                        <div class="stat-icon">
+                            📚
+                        </div>
+
+                        <div class="stat-info">
+
+                            <h3>Total Branches</h3>
+
+                            <p id="totalBranches">0</p>
+
+                            <small>Active Departments</small>
+
+                        </div>
+
+                    </article>
+
                 </div>
 
-                <div class="stat-card">
-                    <div class="stat-icon">❌</div>
-                    <h3>Absent Students</h3>
-                    <p id="absentStudents">0</p>
+
+                <!-- DASHBOARD INSIGHTS -->
+
+                <div class="dashboard-grid">
+
+                    <div class="content-card">
+
+                        <div class="card-header">
+                            <h3>📈 Attendance Overview</h3>
+                        </div>
+
+                        <div class="attendance-summary">
+
+                            <h2 id="attendancePercentage">
+                                0%
+                            </h2>
+
+                            <p>Today's Attendance Rate</p>
+
+                            <progress
+                                id="attendanceProgress"
+                                value="0"
+                                max="100">
+                            </progress>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="content-card">
+
+                        <div class="card-header">
+                            <h3>📢 Latest Notices</h3>
+                        </div>
+
+                        <div id="dashboardNotices"
+                             class="notice-preview">
+
+                            <p class="empty-state">
+                                No notices available.
+                            </p>
+
+                        </div>
+
+                    </div>
+
                 </div>
 
-                <div class="stat-card">
-                    <div class="stat-icon">📚</div>
-                    <h3>Total Branches</h3>
-                    <p id="totalBranches">0</p>
+
+                <!-- RECENT STUDENTS -->
+
+                <div class="content-card">
+
+                    <div class="card-header">
+
+                        <h3>Recently Added Students</h3>
+
+                        <a href="#students" class="view-all">
+                            View All →
+                        </a>
+
+                    </div>
+
+                    <div class="table-container">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>Roll No</th>
+                                    <th>Name</th>
+                                    <th>Branch</th>
+                                    <th>Semester</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="recentStudentsTable">
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
                 </div>
 
-            </div>
+            </section>
 
-        </section>
 
-        <!-- Student Management -->
+            <!-- ================= STUDENTS ================= -->
 
-        <section id="students" class="section">
+            <section id="students" class="section">
 
-            <div class="section-header">
+                <div class="page-header">
 
-                <h2>Student Management</h2>
+                    <div>
+                        <h2>Student Management</h2>
+                        <p>
+                            View, register, update and manage students.
+                        </p>
+                    </div>
 
-                <button class="primary-btn" id="addStudentBtn">
-                    + Add Student
-                </button>
+                    <button
+                        class="primary-btn"
+                        id="addStudentBtn"
+                        type="button">
+                        + Add Student
+                    </button>
 
-            </div>
+                </div>
 
-            <div class="toolbar">
 
-                <input
-                    type="search"
-                    id="searchInput"
-                    placeholder="Search name or roll number..."
-                >
+                <div class="content-card">
 
-                <select id="branchFilter">
-                    <option value="">All Branches</option>
-                    <option value="CSE">CSE</option>
-                    <option value="IT">IT</option>
-                    <option value="ECE">ECE</option>
-                    <option value="ME">ME</option>
-                    <option value="CE">CE</option>
-                </select>
+                    <div class="toolbar">
 
-                <button class="secondary-btn" id="exportBtn">
-                    📥 Export CSV
-                </button>
+                        <input
+                            type="search"
+                            id="searchInput"
+                            placeholder="Search name or roll number..."
+                            aria-label="Search students">
 
-            </div>
+                        <select id="branchFilter"
+                                aria-label="Filter by branch">
 
-            <p id="studentCount" class="result-count"></p>
+                            <option value="">All Branches</option>
+                            <option value="CSE">CSE</option>
+                            <option value="IT">IT</option>
+                            <option value="ECE">ECE</option>
+                            <option value="ME">ME</option>
+                            <option value="CE">CE</option>
 
-            <div class="table-container">
+                        </select>
 
-                <table>
+                        <select id="semesterFilter"
+                                aria-label="Filter by semester">
 
-                    <thead>
-                        <tr>
-                            <th>Roll No</th>
-                            <th>Name</th>
-                            <th>Branch</th>
-                            <th>Semester</th>
-                            <th>Email</th>
-                            <th>Actions</th>
-                        </tr>
-                    </thead>
+                            <option value="">All Semesters</option>
 
-                    <tbody id="studentTable"></tbody>
+                            <option value="1">Semester 1</option>
+                            <option value="2">Semester 2</option>
+                            <option value="3">Semester 3</option>
+                            <option value="4">Semester 4</option>
+                            <option value="5">Semester 5</option>
+                            <option value="6">Semester 6</option>
+                            <option value="7">Semester 7</option>
+                            <option value="8">Semester 8</option>
 
-                </table>
+                        </select>
 
-            </div>
+                        <button
+                            class="secondary-btn"
+                            id="exportBtn"
+                            type="button">
+                            📥 Export CSV
+                        </button>
 
-        </section>
+                    </div>
 
-        <!-- Attendance -->
 
-        <section id="attendance" class="section">
+                    <p id="studentCount" class="result-count">
+                        0 Students Found
+                    </p>
 
-            <h2>Attendance Management</h2>
 
-            <p class="section-description">
-                Mark each student's attendance for today.
-            </p>
+                    <div class="table-container">
 
-            <div class="table-container">
+                        <table>
 
-                <table>
+                            <thead>
+                                <tr>
+                                    <th>Roll No</th>
+                                    <th>Student Name</th>
+                                    <th>Branch</th>
+                                    <th>Semester</th>
+                                    <th>Email</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
 
-                    <thead>
-                        <tr>
-                            <th>Roll No</th>
-                            <th>Student Name</th>
-                            <th>Attendance</th>
-                        </tr>
-                    </thead>
+                            <tbody id="studentTable">
+                            </tbody>
 
-                    <tbody id="attendanceTable"></tbody>
+                        </table>
 
-                </table>
+                    </div>
 
-            </div>
+                </div>
 
-        </section>
+            </section>
 
-        <!-- Marks -->
 
-        <section id="marks" class="section">
+            <!-- ================= ATTENDANCE ================= -->
 
-            <h2>Marks Management</h2>
+            <section id="attendance" class="section">
 
-            <p class="section-description">
-                Enter marks out of 100 for three subjects.
-            </p>
+                <div class="page-header">
 
-            <div class="table-container">
+                    <div>
+                        <h2>Attendance Management</h2>
 
-                <table>
+                        <p>
+                            Track and manage student attendance.
+                        </p>
+                    </div>
 
-                    <thead>
-                        <tr>
-                            <th>Student</th>
-                            <th>DSA</th>
-                            <th>OOPS</th>
-                            <th>DBMS</th>
-                            <th>Percentage</th>
-                            <th>Action</th>
-                        </tr>
-                    </thead>
+                </div>
 
-                    <tbody id="marksTable"></tbody>
 
-                </table>
+                <div class="content-card">
 
-            </div>
+                    <div class="toolbar">
 
-        </section>
+                        <label for="attendanceDate">
+                            Attendance Date
+                        </label>
 
-        <footer>
-            © 2026 Alok Kumar | Student Management System
-        </footer>
+                        <input
+                            type="date"
+                            id="attendanceDate">
 
-    </main>
+                        <button
+                            class="secondary-btn"
+                            id="markAllPresent"
+                            type="button">
+                            ✅ Mark All Present
+                        </button>
 
-</div>
+                        <button
+                            class="primary-btn"
+                            id="saveAttendance"
+                            type="button">
+                            Save Attendance
+                        </button>
 
-<!-- Add/Edit Student Modal -->
+                    </div>
 
-<dialog id="studentDialog">
 
-    <form id="studentForm" class="student-form">
+                    <div class="table-container">
 
-        <div class="modal-header">
+                        <table>
 
-            <h2 id="modalTitle">Add Student</h2>
+                            <thead>
+                                <tr>
+                                    <th>Roll No</th>
+                                    <th>Student Name</th>
+                                    <th>Branch</th>
+                                    <th>Attendance Status</th>
+                                </tr>
+                            </thead>
 
-            <button
-                type="button"
-                id="closeModal"
-                class="close-btn"
-                aria-label="Close"
-            >
-                ✕
-            </button>
+                            <tbody id="attendanceTable">
+                            </tbody>
 
-        </div>
+                        </table>
 
-        <label for="roll">Roll Number</label>
-        <input type="text" id="roll" required maxlength="30">
+                    </div>
 
-        <label for="studentName">Full Name</label>
-        <input type="text" id="studentName" required maxlength="80">
-
-        <label for="branch">Branch</label>
-
-        <select id="branch" required>
-            <option value="">Select Branch</option>
-            <option value="CSE">CSE</option>
-            <option value="IT">IT</option>
-            <option value="ECE">ECE</option>
-            <option value="ME">ME</option>
-            <option value="CE">CE</option>
-        </select>
-
-        <label for="semester">Semester</label>
-
-        <select id="semester" required>
-            <option value="">Select Semester</option>
-            <option value="1">Semester 1</option>
-            <option value="2">Semester 2</option>
-            <option value="3">Semester 3</option>
-            <option value="4">Semester 4</option>
-            <option value="5">Semester 5</option>
-            <option value="6">Semester 6</option>
-            <option value="7">Semester 7</option>
-            <option value="8">Semester 8</option>
-        </select>
-
-        <label for="studentEmail">Email</label>
-        <input type="email" id="studentEmail" required maxlength="120">
-
-        <p id="formError" class="error" role="alert"></p>
-
-        <button type="submit" class="primary-btn">
-            Save Student
-        </button>
-
-    </form>
-
-</dialog>
-
-<script src="mange.js"></script>
-
-</body>
-</html>
+                </div>
