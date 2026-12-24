@@ -1,668 +1,950 @@
 /* ==========================================
-   ALOK KUMAR - PROFESSIONAL PORTFOLIO
+   ALOK KUMAR - PREMIUM PORTFOLIO
    COMPLETE JAVASCRIPT
 ========================================== */
 
 "use strict";
 
-/* ==========================================
-   1. DARK / LIGHT MODE
-========================================== */
+document.addEventListener("DOMContentLoaded", () => {
 
-const themeBtn = document.getElementById("themeBtn");
+    /* ======================================
+       ELEMENTS
+    ====================================== */
 
-function updateThemeIcon() {
-    const isLight = document.body.classList.contains("light");
+    const body = document.body;
 
-    themeBtn.textContent = isLight ? "☀️" : "🌙";
+    const themeBtn = document.getElementById("themeBtn");
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
 
-    themeBtn.setAttribute(
-        "aria-label",
-        isLight ? "Switch to dark mode" : "Switch to light mode"
-    );
-}
+    const typingElement = document.getElementById("typing");
 
-// Load saved theme
-try {
-    const savedTheme = localStorage.getItem("portfolioTheme");
+    const contactForm = document.getElementById("contactForm");
 
-    if (savedTheme === "light") {
-        document.body.classList.add("light");
-    }
-} catch (error) {
-    console.warn("Theme preference could not be loaded.");
-}
+    const chatToggle = document.getElementById("chatToggle");
+    const closeChat = document.getElementById("closeChat");
+    const chatBox = document.getElementById("chatBox");
+    const chatMessages = document.getElementById("chatMessages");
+    const chatInput = document.getElementById("chatInput");
+    const sendChat = document.getElementById("sendChat");
 
-updateThemeIcon();
+    const welcomePopup = document.getElementById("welcomePopup");
+    const closeWelcome = document.getElementById("closeWelcome");
+    const explorePortfolio = document.getElementById("explorePortfolio");
 
-themeBtn.addEventListener("click", () => {
-    document.body.classList.toggle("light");
-
-    const selectedTheme =
-        document.body.classList.contains("light")
-            ? "light"
-            : "dark";
-
-    try {
-        localStorage.setItem("portfolioTheme", selectedTheme);
-    } catch (error) {
-        console.warn("Theme preference could not be saved.");
-    }
-
-    updateThemeIcon();
-});
-
-
-/* ==========================================
-   2. MOBILE NAVIGATION MENU
-========================================== */
-
-const menuBtn = document.getElementById("menuBtn");
-const navLinks = document.getElementById("navLinks");
-
-menuBtn.setAttribute("aria-expanded", "false");
-
-function closeMenu() {
-    navLinks.classList.remove("show");
-    menuBtn.setAttribute("aria-expanded", "false");
-    menuBtn.textContent = "☰";
-}
-
-menuBtn.addEventListener("click", () => {
-    const isOpen = navLinks.classList.toggle("show");
-
-    menuBtn.setAttribute("aria-expanded", String(isOpen));
-    menuBtn.textContent = isOpen ? "✕" : "☰";
-});
-
-document.querySelectorAll("#navLinks a").forEach(link => {
-    link.addEventListener("click", closeMenu);
-});
-
-document.addEventListener("keydown", event => {
-    if (event.key === "Escape") {
-        closeMenu();
-    }
-});
-
-
-/* ==========================================
-   3. PROFESSIONAL TYPING ANIMATION
-========================================== */
-
-const typingElement = document.getElementById("typing");
-
-const typingWords = [
-    "Frontend Developer",
-    "Web Developer",
-    "C++ Programmer",
-    "DSA Enthusiast",
-    "Software Developer"
-];
-
-let wordIndex = 0;
-let charIndex = 0;
-let isDeleting = false;
-
-function typingAnimation() {
-    const currentWord = typingWords[wordIndex];
-
-    if (isDeleting) {
-        charIndex--;
-    } else {
-        charIndex++;
-    }
-
-    typingElement.textContent =
-        currentWord.substring(0, charIndex);
-
-    let typingSpeed = isDeleting ? 55 : 105;
-
-    if (!isDeleting && charIndex === currentWord.length) {
-        isDeleting = true;
-        typingSpeed = 1500;
-    }
-
-    if (isDeleting && charIndex === 0) {
-        isDeleting = false;
-
-        wordIndex =
-            (wordIndex + 1) % typingWords.length;
-
-        typingSpeed = 400;
-    }
-
-    setTimeout(typingAnimation, typingSpeed);
-}
-
-if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    typingElement.textContent = typingWords[0];
-} else {
-    typingAnimation();
-}
-
-
-/* ==========================================
-   4. SCROLL REVEAL ANIMATION
-========================================== */
-
-const revealElements = document.querySelectorAll(".reveal");
-
-if ("IntersectionObserver" in window) {
-    const revealObserver = new IntersectionObserver(
-        entries => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add("active");
-
-                    revealObserver.unobserve(entry.target);
-                }
-            });
-        },
-        {
-            threshold: 0.12
-        }
-    );
-
-    revealElements.forEach(element => {
-        revealObserver.observe(element);
-    });
-} else {
-    revealElements.forEach(element => {
-        element.classList.add("active");
-    });
-}
-
-
-/* ==========================================
-   5. ACTIVE NAVIGATION ON SCROLL
-========================================== */
-
-const sections = document.querySelectorAll("section[id]");
-
-const navigationLinks =
-    document.querySelectorAll("#navLinks a");
-
-function updateActiveNavigation() {
-    const position = window.scrollY + 150;
-
-    let currentSection = "home";
-
-    sections.forEach(section => {
-        if (position >= section.offsetTop) {
-            currentSection = section.id;
-        }
-    });
-
-    navigationLinks.forEach(link => {
-        const isActive =
-            link.getAttribute("href") ===
-            "#" + currentSection;
-
-        link.classList.toggle("active-link", isActive);
-
-        if (isActive) {
-            link.setAttribute("aria-current", "location");
-        } else {
-            link.removeAttribute("aria-current");
-        }
-    });
-}
-
-window.addEventListener(
-    "scroll",
-    updateActiveNavigation,
-    { passive: true }
-);
-
-updateActiveNavigation();
-
-
-/* ==========================================
-   6. SMOOTH SCROLLING
-========================================== */
-
-document.querySelectorAll('a[href^="#"]').forEach(link => {
-    link.addEventListener("click", event => {
-        const targetId = link.getAttribute("href");
-
-        if (!targetId || targetId === "#") {
-            return;
-        }
-
-        const target = document.querySelector(targetId);
-
-        if (!target) return;
-
-        event.preventDefault();
-
-        const prefersReducedMotion = window.matchMedia(
-            "(prefers-reduced-motion: reduce)"
-        ).matches;
-
-        target.scrollIntoView({
-            behavior: prefersReducedMotion ? "auto" : "smooth",
-            block: "start"
-        });
-
-        history.replaceState(null, "", targetId);
-    });
-});
-
-
-/* ==========================================
-   7. CONTACT FORM VALIDATION
-========================================== */
-
-const contactForm = document.getElementById("contactForm");
-
-contactForm.addEventListener("submit", event => {
-    event.preventDefault();
-
-    const name = document.getElementById("name").value.trim();
-    const email = document.getElementById("email").value.trim();
-    const message = document.getElementById("message").value.trim();
-
-    if (!name || !email || !message) {
-        alert("Please fill all the fields.");
-        return;
-    }
-
-    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-    if (!emailPattern.test(email)) {
-        alert("Please enter a valid email address.");
-        return;
-    }
-
-    if (message.length < 10) {
-        alert("Please write a message of at least 10 characters.");
-        return;
-    }
-
-    // IMPORTANT:
-    // Replace this with your real email.
-    const portfolioEmail = "rajalok924@example.com";
-
-    if (portfolioEmail === "your-email@example.com") {
-        alert(
-            "Contact form setup is incomplete. " +
-            "Please add your own email address in script.js."
-        );
-        return;
-    }
-
-    const subject = encodeURIComponent(
-        "Portfolio Contact from " + name
-    );
-
-    const emailBody = encodeURIComponent(
-        "Name: " + name +
-        "\nEmail: " + email +
-        "\n\nMessage:\n" + message
-    );
-
-    const mailtoLink =
-        `mailto:${portfolioEmail}?subject=${subject}&body=${emailBody}`;
-
-    // Opens the visitor's default email application.
-    // This does not automatically send the email.
-    window.location.href = mailtoLink;
-});
-
-
-/* ==========================================
-   8. PORTFOLIO CHATBOT
-========================================== */
-
-const chatToggle = document.getElementById("chatToggle");
-const chatBox = document.getElementById("chatBox");
-const closeChat = document.getElementById("closeChat");
-
-const chatMessages = document.getElementById("chatMessages");
-const chatInput = document.getElementById("chatInput");
-const sendChat = document.getElementById("sendChat");
-
-
-/* OPEN CHATBOT */
-
-function openChatbot() {
-    chatBox.classList.add("open");
-
-    chatToggle.setAttribute("aria-expanded", "true");
-
-    chatInput.focus();
-}
-
-
-/* CLOSE CHATBOT */
-
-function closeChatbot() {
-    chatBox.classList.remove("open");
-
-    chatToggle.setAttribute("aria-expanded", "false");
-
-    chatToggle.focus();
-}
-
-chatToggle.setAttribute("aria-expanded", "false");
-chatToggle.setAttribute("aria-controls", "chatBox");
-
-chatToggle.addEventListener("click", () => {
-    if (chatBox.classList.contains("open")) {
-        closeChatbot();
-    } else {
-        openChatbot();
-    }
-});
-
-closeChat.addEventListener("click", closeChatbot);
-
-document.addEventListener("keydown", event => {
-    if (
-        event.key === "Escape" &&
-        chatBox.classList.contains("open")
-    ) {
-        closeChatbot();
-    }
-});
-
-
-/* ==========================================
-   9. CHATBOT MESSAGE FUNCTION
-========================================== */
-
-function addChatMessage(text, messageType) {
-    const messageElement = document.createElement("p");
-
-    messageElement.className =
-        messageType === "user"
-            ? "user-message"
-            : "bot-message";
-
-    // Safe text rendering
-    messageElement.textContent = text;
-
-    chatMessages.appendChild(messageElement);
-
-    chatMessages.scrollTop = chatMessages.scrollHeight;
-}
-
-
-/* ==========================================
-   10. CHATBOT KNOWLEDGE BASE
-========================================== */
-
-function getBotResponse(question) {
-    const text = question.toLowerCase().trim();
-
-    // GREETINGS
-    if (
-        /\b(hi|hello|hey|namaste)\b/.test(text)
-    ) {
-        return "Hello! 👋 Welcome to Alok Kumar's portfolio. You can ask me about his skills, projects, education, or core subjects.";
-    }
-
-    // TECHNICAL SKILLS
-    if (
-        text.includes("skill") ||
-        text.includes("technology") ||
-        text.includes("programming language")
-    ) {
-        return "Alok's technical skills include C, C++, DSA, Web Development, HTML, CSS, JavaScript, and PHP.";
-    }
-
-    // OOPs
-    if (
-        text.includes("oops") ||
-        text.includes("oop") ||
-        text.includes("object oriented")
-    ) {
-        return "OOPs stands for Object-Oriented Programming. Its key concepts include Classes, Objects, Inheritance, Encapsulation, Abstraction, and Polymorphism.";
-    }
-
-    // DBMS
-    if (
-        text.includes("dbms") ||
-        text.includes("database")
-    ) {
-        return "DBMS stands for Database Management System. Important topics include SQL, Joins, Keys, Normalization, and Transactions.";
-    }
-
-    // OPERATING SYSTEM
-    if (
-        text.includes("operating system") ||
-        text === "os"
-    ) {
-        return "Operating Systems cover Process Management, Threads, CPU Scheduling, Deadlocks, and Memory Management.";
-    }
-
-    // COMPUTER NETWORK
-    if (
-        text.includes("computer network") ||
-        text.includes("networking") ||
-        text === "cn"
-    ) {
-        return "Computer Networks includes the OSI Model, TCP/IP, HTTP, DNS, and IP Addressing.";
-    }
-
-    // CORE SUBJECTS
-    if (
-        text.includes("core subject") ||
-        text.includes("cs subject")
-    ) {
-        return "Alok's four core CS subjects are OOPs, DBMS, Operating System, and Computer Networks.";
-    }
-
-    // PROJECTS
-    if (
-        text.includes("project") ||
-        text.includes("work")
-    ) {
-        return "Alok's portfolio includes Student Management System, Online Examination System, and Personal Portfolio Website. Visit the Projects section to see them.";
-    }
-
-    // EDUCATION
-    if (
-        text.includes("education") ||
-        text.includes("college") ||
-        text.includes("btech") ||
-        text.includes("degree")
-    ) {
-        return "Alok is pursuing B.Tech at LNCT, Jabalpur, with a 2024–2028 academic batch.";
-    }
-
-    // LOCATION
-    if (
-        text.includes("location") ||
-        text.includes("address") ||
-        text.includes("where")
-    ) {
-        return "Alok is from Patna, Bihar, India.";
-    }
-
-    // RESUME
-    if (
-        text.includes("resume") ||
-        text.includes("cv")
-    ) {
-        return "You can download Alok's resume by clicking the Download Resume button in the Home section.";
-    }
-
-    // CONTACT
-    if (
-        text.includes("contact") ||
-        text.includes("email") ||
-        text.includes("hire")
-    ) {
-        return "You can contact Alok using the Contact section of this portfolio website.";
-    }
-
-    // NAME
-    if (
-        text.includes("name") ||
-        text.includes("who is alok")
-    ) {
-        return "His name is Alok Kumar. He is a B.Tech student interested in Frontend Development, Programming, and Software Development.";
-    }
-
-    // DEFAULT RESPONSE
-    return "I'm Alok's portfolio assistant. 🤖 Ask me about technical skills, projects, education, OOPs, DBMS, Operating Systems, Computer Networks, resume, or contact information.";
-}
-
-
-/* ==========================================
-   11. SEND CHAT MESSAGE
-========================================== */
-
-function sendChatMessage() {
-    const userQuestion = chatInput.value.trim();
-
-    if (!userQuestion) return;
-
-    // Prevent excessively long messages
-    if (userQuestion.length > 500) {
-        addChatMessage(
-            "Please enter a question under 500 characters.",
-            "bot"
-        );
-        return;
-    }
-
-    addChatMessage(userQuestion, "user");
-
-    chatInput.value = "";
-
-    const botReply = getBotResponse(userQuestion);
-
-    addChatMessage(botReply, "bot");
-}
-
-
-/* SEND BUTTON */
-
-sendChat.addEventListener("click", sendChatMessage);
-
-
-/* ENTER KEY */
-
-chatInput.addEventListener("keydown", event => {
-    if (event.key === "Enter") {
-        event.preventDefault();
-        sendChatMessage();
-    }
-});
-
-
-/* ==========================================
-   12. CHATBOT QUICK SUGGESTIONS
-========================================== */
-
-const quickQuestions = [
-    "Technical Skills",
-    "Core Subjects",
-    "Projects",
-    "Education"
-];
-
-const quickQuestionContainer = document.createElement("div");
-
-quickQuestionContainer.className = "quick-questions";
-
-quickQuestionContainer.style.display = "flex";
-quickQuestionContainer.style.flexWrap = "wrap";
-quickQuestionContainer.style.gap = "8px";
-quickQuestionContainer.style.padding = "8px 12px";
-
-quickQuestions.forEach(question => {
-    const button = document.createElement("button");
-
-    button.type = "button";
-    button.textContent = question;
-
-    button.style.padding = "7px 10px";
-    button.style.border = "1px solid var(--border)";
-    button.style.borderRadius = "15px";
-    button.style.background = "var(--bg-secondary)";
-    button.style.color = "var(--text)";
-    button.style.fontSize = "11px";
-
-    button.addEventListener("click", () => {
-        chatInput.value = question;
-
-        sendChatMessage();
-    });
-
-    quickQuestionContainer.appendChild(button);
-});
-
-const chatInputContainer =
-    document.querySelector(".chat-input");
-
-chatBox.insertBefore(
-    quickQuestionContainer,
-    chatInputContainer
-);
-
-
-/* ==========================================
-   13. SCROLL TO TOP BUTTON
-========================================== */
-
-// Create scroll-to-top button dynamically
-const scrollTopBtn = document.createElement("button");
-
-scrollTopBtn.type = "button";
-scrollTopBtn.textContent = "↑";
-scrollTopBtn.title = "Back to top";
-
-scrollTopBtn.setAttribute("aria-label", "Back to top");
-
-scrollTopBtn.style.position = "fixed";
-scrollTopBtn.style.bottom = "100px";
-scrollTopBtn.style.right = "30px";
-scrollTopBtn.style.width = "45px";
-scrollTopBtn.style.height = "45px";
-scrollTopBtn.style.border = "none";
-scrollTopBtn.style.borderRadius = "50%";
-scrollTopBtn.style.background = "var(--gradient)";
-scrollTopBtn.style.color = "#ffffff";
-scrollTopBtn.style.fontSize = "23px";
-scrollTopBtn.style.cursor = "pointer";
-scrollTopBtn.style.zIndex = "1000";
-scrollTopBtn.style.boxShadow =
-    "0 5px 20px rgba(56,189,248,0.25)";
-
-scrollTopBtn.hidden = true;
-
-document.body.appendChild(scrollTopBtn);
-
-function updateScrollTopButton() {
-    scrollTopBtn.hidden = window.scrollY < 400;
-}
-
-window.addEventListener(
-    "scroll",
-    updateScrollTopButton,
-    { passive: true }
-);
-
-updateScrollTopButton();
-
-scrollTopBtn.addEventListener("click", () => {
-    const prefersReducedMotion = window.matchMedia(
+    const reducedMotion = window.matchMedia(
         "(prefers-reduced-motion: reduce)"
     ).matches;
 
-    window.scrollTo({
-        top: 0,
-        behavior: prefersReducedMotion ? "auto" : "smooth"
+
+    /* ======================================
+       1. DARK / LIGHT MODE
+    ====================================== */
+
+    let savedTheme = null;
+
+    try {
+        savedTheme = localStorage.getItem("portfolio-theme");
+    } catch (error) {
+        console.warn("Theme storage unavailable.");
+    }
+
+    if (savedTheme === "light") {
+        body.classList.add("light");
+    }
+
+    function updateThemeButton() {
+
+        if (!themeBtn) return;
+
+        const isLight = body.classList.contains("light");
+
+        themeBtn.textContent = isLight ? "☀️" : "🌙";
+
+        themeBtn.setAttribute(
+            "aria-label",
+            isLight ? "Switch to dark mode" : "Switch to light mode"
+        );
+    }
+
+    updateThemeButton();
+
+    themeBtn?.addEventListener("click", () => {
+
+        body.classList.toggle("light");
+
+        const theme = body.classList.contains("light")
+            ? "light"
+            : "dark";
+
+        try {
+            localStorage.setItem("portfolio-theme", theme);
+        } catch (error) {
+            console.warn("Theme could not be saved.");
+        }
+
+        updateThemeButton();
     });
+
+
+    /* ======================================
+       2. MOBILE MENU
+    ====================================== */
+
+    function closeMobileMenu() {
+
+        if (!navLinks || !menuBtn) return;
+
+        navLinks.classList.remove("show");
+        menuBtn.textContent = "☰";
+        menuBtn.setAttribute("aria-expanded", "false");
+    }
+
+    if (menuBtn && navLinks) {
+
+        menuBtn.setAttribute("aria-expanded", "false");
+        menuBtn.setAttribute("aria-controls", "navLinks");
+
+        menuBtn.addEventListener("click", () => {
+
+            const isOpen = navLinks.classList.toggle("show");
+
+            menuBtn.textContent = isOpen ? "✕" : "☰";
+            menuBtn.setAttribute("aria-expanded", String(isOpen));
+        });
+
+        navLinks.querySelectorAll("a").forEach(link => {
+
+            link.addEventListener("click", closeMobileMenu);
+        });
+
+        document.addEventListener("click", event => {
+
+            if (
+                !navLinks.contains(event.target) &&
+                !menuBtn.contains(event.target)
+            ) {
+                closeMobileMenu();
+            }
+        });
+
+        window.addEventListener("resize", () => {
+
+            if (window.innerWidth > 768) {
+                closeMobileMenu();
+            }
+        });
+    }
+
+
+    /* ======================================
+       3. TYPING ANIMATION
+    ====================================== */
+
+    const typingWords = [
+        "Frontend Developer",
+        "Web Developer",
+        "C++ Programmer",
+        "DSA Enthusiast",
+        "Software Developer"
+    ];
+
+    if (typingElement) {
+
+        if (reducedMotion) {
+
+            typingElement.textContent = typingWords[0];
+
+        } else {
+
+            let wordIndex = 0;
+            let charIndex = 0;
+            let deleting = false;
+
+            function typeText() {
+
+                const word = typingWords[wordIndex];
+
+                charIndex += deleting ? -1 : 1;
+
+                typingElement.textContent = word.substring(
+                    0,
+                    charIndex
+                );
+
+                let speed = deleting ? 55 : 105;
+
+                if (!deleting && charIndex === word.length) {
+
+                    deleting = true;
+                    speed = 1600;
+
+                } else if (deleting && charIndex === 0) {
+
+                    deleting = false;
+                    wordIndex = (wordIndex + 1) % typingWords.length;
+                    speed = 450;
+                }
+
+                setTimeout(typeText, speed);
+            }
+
+            typeText();
+        }
+    }
+
+
+    /* ======================================
+       4. SCROLL REVEAL
+    ====================================== */
+
+    const revealElements = document.querySelectorAll(".reveal");
+
+    if (reducedMotion || !("IntersectionObserver" in window)) {
+
+        revealElements.forEach(element => {
+            element.classList.add("active");
+        });
+
+    } else {
+
+        body.classList.add("js-ready");
+
+        const revealObserver = new IntersectionObserver(
+            (entries, observer) => {
+
+                entries.forEach(entry => {
+
+                    if (entry.isIntersecting) {
+
+                        entry.target.classList.add("active");
+                        observer.unobserve(entry.target);
+                    }
+                });
+
+            },
+            {
+                threshold: 0.08
+            }
+        );
+
+        revealElements.forEach(element => {
+            revealObserver.observe(element);
+        });
+    }
+
+
+    /* ======================================
+       5. CARD ENTRANCE ANIMATION
+    ====================================== */
+
+    const cards = document.querySelectorAll(
+        ".technical-card, .core-card, .project-card"
+    );
+
+    if (!reducedMotion && "IntersectionObserver" in window) {
+
+        const cardObserver = new IntersectionObserver(
+            (entries, observer) => {
+
+                entries.forEach(entry => {
+
+                    if (entry.isIntersecting) {
+
+                        entry.target.animate(
+                            [
+                                {
+                                    opacity: 0,
+                                    transform: "translateY(35px) scale(0.96)"
+                                },
+                                {
+                                    opacity: 1,
+                                    transform: "translateY(0) scale(1)"
+                                }
+                            ],
+                            {
+                                duration: 650,
+                                easing: "cubic-bezier(0.22, 1, 0.36, 1)"
+                            }
+                        );
+
+                        observer.unobserve(entry.target);
+                    }
+                });
+
+            },
+            {
+                threshold: 0.15
+            }
+        );
+
+        cards.forEach(card => {
+            cardObserver.observe(card);
+        });
+    }
+
+
+    /* ======================================
+       6. ACTIVE NAVIGATION
+    ====================================== */
+
+    const navigationLinks = document.querySelectorAll(
+        'nav ul a[href^="#"]'
+    );
+
+    const sections = document.querySelectorAll("section[id]");
+
+    function updateActiveNavigation() {
+
+        let currentSection = "home";
+        const position = window.scrollY + 160;
+
+        sections.forEach(section => {
+
+            if (position >= section.offsetTop) {
+                currentSection = section.id;
+            }
+        });
+
+        navigationLinks.forEach(link => {
+
+            const active =
+                link.getAttribute("href") === `#${currentSection}`;
+
+            link.classList.toggle("active-link", active);
+        });
+    }
+
+
+    /* ======================================
+       7. SCROLL PROGRESS BAR
+    ====================================== */
+
+    const progressBar = document.createElement("div");
+
+    progressBar.id = "scrollProgress";
+
+    Object.assign(progressBar.style, {
+        position: "fixed",
+        top: "0",
+        left: "0",
+        width: "0%",
+        height: "4px",
+        background: "linear-gradient(90deg,#38bdf8,#6366f1,#a855f7)",
+        zIndex: "99999",
+        pointerEvents: "none"
+    });
+
+    body.appendChild(progressBar);
+
+    function updateProgress() {
+
+        const scrollHeight =
+            document.documentElement.scrollHeight -
+            window.innerHeight;
+
+        const progress = scrollHeight > 0
+            ? (window.scrollY / scrollHeight) * 100
+            : 0;
+
+        progressBar.style.width =
+            `${Math.min(100, Math.max(0, progress))}%`;
+    }
+
+
+    /* ======================================
+       8. SCROLL TO TOP
+    ====================================== */
+
+    const scrollTopBtn = document.createElement("button");
+
+    scrollTopBtn.type = "button";
+    scrollTopBtn.textContent = "↑";
+    scrollTopBtn.setAttribute("aria-label", "Scroll to top");
+
+    Object.assign(scrollTopBtn.style, {
+        position: "fixed",
+        bottom: "105px",
+        right: "30px",
+        width: "48px",
+        height: "48px",
+        border: "none",
+        borderRadius: "50%",
+        background: "linear-gradient(135deg,#38bdf8,#6366f1)",
+        color: "#fff",
+        fontSize: "24px",
+        cursor: "pointer",
+        zIndex: "1500",
+        boxShadow: "0 8px 25px rgba(56,189,248,.3)"
+    });
+
+    scrollTopBtn.hidden = true;
+
+    body.appendChild(scrollTopBtn);
+
+    scrollTopBtn.addEventListener("click", () => {
+
+        window.scrollTo({
+            top: 0,
+            behavior: reducedMotion ? "auto" : "smooth"
+        });
+    });
+
+    function updateScrollTop() {
+        scrollTopBtn.hidden = window.scrollY < 350;
+    }
+
+
+    /* ======================================
+       9. SCROLL EVENTS
+    ====================================== */
+
+    let ticking = false;
+
+    function handleScroll() {
+
+        if (ticking) return;
+
+        ticking = true;
+
+        requestAnimationFrame(() => {
+
+            updateActiveNavigation();
+            updateProgress();
+            updateScrollTop();
+
+            ticking = false;
+        });
+    }
+
+    window.addEventListener(
+        "scroll",
+        handleScroll,
+        { passive: true }
+    );
+
+    window.addEventListener("resize", handleScroll);
+
+    handleScroll();
+
+
+    /* ======================================
+       10. BUTTON RIPPLE EFFECT
+    ====================================== */
+
+    if (!reducedMotion) {
+
+        document.querySelectorAll(".btn").forEach(button => {
+
+            button.addEventListener("click", event => {
+
+                const rect = button.getBoundingClientRect();
+
+                const diameter = Math.max(
+                    rect.width,
+                    rect.height
+                ) * 2;
+
+                const ripple = document.createElement("span");
+
+                Object.assign(ripple.style, {
+                    position: "absolute",
+                    width: `${diameter}px`,
+                    height: `${diameter}px`,
+                    left: `${event.clientX - rect.left - diameter / 2}px`,
+                    top: `${event.clientY - rect.top - diameter / 2}px`,
+                    borderRadius: "50%",
+                    background: "rgba(255,255,255,.3)",
+                    pointerEvents: "none"
+                });
+
+                button.appendChild(ripple);
+
+                const animation = ripple.animate(
+                    [
+                        { transform: "scale(0)", opacity: 1 },
+                        { transform: "scale(1)", opacity: 0 }
+                    ],
+                    {
+                        duration: 650,
+                        easing: "ease-out"
+                    }
+                );
+
+                animation.onfinish = () => ripple.remove();
+            });
+        });
+    }
+
+
+    /* ======================================
+       11. 3D CARD TILT
+    ====================================== */
+
+    const canTilt =
+        !reducedMotion &&
+        window.matchMedia(
+            "(hover: hover) and (pointer: fine)"
+        ).matches;
+
+    if (canTilt) {
+
+        cards.forEach(card => {
+
+            card.addEventListener("mousemove", event => {
+
+                const rect = card.getBoundingClientRect();
+
+                const x = event.clientX - rect.left;
+                const y = event.clientY - rect.top;
+
+                const rotateY = ((x / rect.width) - 0.5) * 7;
+                const rotateX = (0.5 - (y / rect.height)) * 7;
+
+                card.style.transform = `
+                    perspective(900px)
+                    translateY(-8px)
+                    rotateX(${rotateX}deg)
+                    rotateY(${rotateY}deg)
+                `;
+            });
+
+            card.addEventListener("mouseleave", () => {
+                card.style.transform = "";
+            });
+        });
+    }
+
+
+    /* ======================================
+       12. CONTACT FORM
+    ====================================== */
+
+    if (contactForm) {
+
+        const formStatus = document.createElement("p");
+
+        formStatus.setAttribute("role", "status");
+        formStatus.style.marginTop = "12px";
+
+        contactForm.appendChild(formStatus);
+
+        contactForm.addEventListener("submit", event => {
+
+            event.preventDefault();
+
+            if (!contactForm.checkValidity()) {
+
+                contactForm.reportValidity();
+                return;
+            }
+
+            const name = document.getElementById("name")?.value.trim();
+            const email = document.getElementById("email")?.value.trim();
+            const message = document.getElementById("message")?.value.trim();
+
+            if (!name || !email || !message) {
+
+                formStatus.textContent = "Please complete all fields.";
+                return;
+            }
+
+            const recipient = "your-email@example.com";
+
+            const subject = encodeURIComponent(
+                `Portfolio Contact from ${name}`
+            );
+
+            const bodyText = encodeURIComponent(
+                `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`
+            );
+
+            formStatus.textContent =
+                "Your email application will open. Please send the email to complete your message.";
+
+            formStatus.style.color = "var(--primary)";
+
+            window.location.href =
+                `mailto:${recipient}?subject=${subject}&body=${bodyText}`;
+        });
+    }
+
+
+    /* ======================================
+       13. CHATBOT KNOWLEDGE
+    ====================================== */
+
+    const chatbotKnowledge = [
+        {
+            keywords: ["hello", "hi", "hey", "namaste"],
+            answer:
+                "Hello! 👋 Welcome to Alok Kumar's portfolio. Ask me about skills, projects, education or contact."
+        },
+        {
+            keywords: ["skill", "skills", "technology", "programming"],
+            answer:
+                "Alok's skills include C, C++, DSA, HTML, CSS, JavaScript, PHP and Web Development."
+        },
+        {
+            keywords: ["project", "projects", "portfolio"],
+            answer:
+                "Alok's projects include Student Management System, Online Examination System and Personal Portfolio Website."
+        },
+        {
+            keywords: ["education", "college", "degree", "lnct"],
+            answer:
+                "Alok Kumar is pursuing B.Tech at LNCT Jabalpur, batch 2024–2028."
+        },
+        {
+            keywords: ["dsa", "algorithm"],
+            answer:
+                "DSA means Data Structures and Algorithms. Alok practices DSA and programming."
+        },
+        {
+            keywords: ["oops", "oop", "object oriented"],
+            answer:
+                "OOPs includes Classes, Objects, Inheritance, Encapsulation, Abstraction and Polymorphism."
+        },
+        {
+            keywords: ["dbms", "database", "sql"],
+            answer:
+                "DBMS topics include SQL, Joins, Normalization, Keys and Transactions."
+        },
+        {
+            keywords: ["operating system", "thread", "process"],
+            answer:
+                "Operating System topics include processes, threads, scheduling, deadlocks and memory management."
+        },
+        {
+            keywords: ["network", "tcp", "http", "dns"],
+            answer:
+                "Computer Networks includes OSI Model, TCP/IP, HTTP, DNS and IP Addressing."
+        },
+        {
+            keywords: ["contact", "email", "hire"],
+            answer:
+                "You can contact Alok using the Contact section of this website."
+        },
+        {
+            keywords: ["location", "patna", "bihar"],
+            answer:
+                "Alok Kumar is based in Patna, Bihar."
+        },
+        {
+            keywords: ["about", "alok", "who"],
+            answer:
+                "Alok Kumar is a B.Tech student and aspiring Software Developer interested in frontend development and programming."
+        }
+    ];
+
+
+    /* ======================================
+       14. CHATBOT OPEN / CLOSE
+    ====================================== */
+
+    function openChat() {
+
+        if (!chatBox) return;
+
+        chatBox.classList.add("open");
+
+        chatToggle?.setAttribute("aria-expanded", "true");
+
+        chatInput?.focus();
+    }
+
+    function closeChatBox() {
+
+        if (!chatBox) return;
+
+        chatBox.classList.remove("open");
+
+        chatToggle?.setAttribute("aria-expanded", "false");
+
+        chatToggle?.focus();
+    }
+
+    chatToggle?.addEventListener("click", () => {
+
+        if (chatBox?.classList.contains("open")) {
+            closeChatBox();
+        } else {
+            openChat();
+        }
+    });
+
+    closeChat?.addEventListener("click", closeChatBox);
+
+    document.addEventListener("keydown", event => {
+
+        if (
+            event.key === "Escape" &&
+            chatBox?.classList.contains("open")
+        ) {
+            closeChatBox();
+        }
+    });
+
+
+    /* ======================================
+       15. CHATBOT MESSAGES
+    ====================================== */
+
+    function addChatMessage(text, sender = "bot") {
+
+        if (!chatMessages) return;
+
+        const message = document.createElement("p");
+
+        message.className =
+            sender === "user"
+                ? "user-message"
+                : "bot-message";
+
+        message.textContent = text;
+
+        chatMessages.appendChild(message);
+
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+
+        if (!reducedMotion) {
+
+            message.animate(
+                [
+                    { opacity: 0, transform: "translateY(12px)" },
+                    { opacity: 1, transform: "translateY(0)" }
+                ],
+                {
+                    duration: 300,
+                    easing: "ease-out"
+                }
+            );
+        }
+    }
+
+    function getBotResponse(question) {
+
+        const normalized = question
+            .toLowerCase()
+            .replace(/[^\p{L}\p{N}\s]/gu, " ")
+            .replace(/\s+/g, " ")
+            .trim();
+
+        const words = normalized.split(" ");
+
+        for (const item of chatbotKnowledge) {
+
+            const match = item.keywords.some(keyword => {
+
+                return keyword.includes(" ")
+                    ? normalized.includes(keyword)
+                    : words.includes(keyword);
+            });
+
+            if (match) {
+                return item.answer;
+            }
+        }
+
+        return "🤖 Ask me about Alok's skills, projects, education, DSA, OOPs, DBMS or contact information.";
+    }
+
+    let replyPending = false;
+
+    function sendChatMessage() {
+
+        if (!chatInput || replyPending) return;
+
+        const question = chatInput.value.trim();
+
+        if (!question) return;
+
+        addChatMessage(question, "user");
+
+        chatInput.value = "";
+        replyPending = true;
+
+        if (sendChat) {
+            sendChat.disabled = true;
+        }
+
+        setTimeout(() => {
+
+            addChatMessage(getBotResponse(question), "bot");
+
+            replyPending = false;
+
+            if (sendChat) {
+                sendChat.disabled = false;
+            }
+
+        }, reducedMotion ? 0 : 450);
+    }
+
+    sendChat?.addEventListener("click", sendChatMessage);
+
+    chatInput?.addEventListener("keydown", event => {
+
+        if (event.key === "Enter") {
+
+            event.preventDefault();
+            sendChatMessage();
+        }
+    });
+
+
+    /* ======================================
+       16. CHATBOT QUICK QUESTIONS
+    ====================================== */
+
+    if (chatMessages && chatInput) {
+
+        const quickQuestions = [
+            "Skills",
+            "Projects",
+            "Education",
+            "Contact"
+        ];
+
+        const container = document.createElement("div");
+
+        container.className = "quick-questions";
+
+        Object.assign(container.style, {
+            display: "flex",
+            flexWrap: "wrap",
+            gap: "8px",
+            marginBottom: "15px"
+        });
+
+        quickQuestions.forEach(question => {
+
+            const button = document.createElement("button");
+
+            button.type = "button";
+            button.textContent = question;
+
+            Object.assign(button.style, {
+                padding: "7px 10px",
+                borderRadius: "20px",
+                border: "1px solid var(--border)",
+                background: "var(--bg-secondary)",
+                color: "var(--text)",
+                fontSize: "12px"
+            });
+
+            button.addEventListener("click", () => {
+
+                chatInput.value = question;
+                sendChatMessage();
+            });
+
+            container.appendChild(button);
+        });
+
+        chatMessages.appendChild(container);
+    }
+
+
+    /* ======================================
+       17. PREMIUM WELCOME POPUP
+    ====================================== */
+
+    let previousFocus = null;
+
+    function showWelcomePopup() {
+
+        if (!welcomePopup) return;
+
+        previousFocus = document.activeElement;
+
+        welcomePopup.hidden = false;
+
+        body.style.overflow = "hidden";
+
+        closeWelcome?.focus();
+    }
+
+    function hideWelcomePopup() {
+
+        if (!welcomePopup) return;
+
+        welcomePopup.hidden = true;
+
+        body.style.overflow = "";
+
+        previousFocus?.focus?.();
+    }
+
+    if (welcomePopup) {
+        showWelcomePopup();
+    }
+
+    closeWelcome?.addEventListener(
+        "click",
+        hideWelcomePopup
+    );
+
+    explorePortfolio?.addEventListener(
+        "click",
+        hideWelcomePopup
+    );
+
+    welcomePopup?.addEventListener("click", event => {
+
+        if (event.target === welcomePopup) {
+            hideWelcomePopup();
+        }
+    });
+
+    document.addEventListener("keydown", event => {
+
+        if (
+            event.key === "Escape" &&
+            welcomePopup &&
+            !welcomePopup.hidden
+        ) {
+            hideWelcomePopup();
+        }
+    });
+
+
+    /* ======================================
+       18. SMOOTH INTERNAL LINKS
+    ====================================== */
+
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+
+        link.addEventListener("click", event => {
+
+            const href = link.getAttribute("href");
+
+            if (!href || href === "#") return;
+
+            const target = document.getElementById(
+                href.substring(1)
+            );
+
+            if (!target) return;
+
+            event.preventDefault();
+
+            target.scrollIntoView({
+                behavior: reducedMotion ? "auto" : "smooth",
+                block: "start"
+            });
+
+            history.replaceState(null, "", href);
+        });
+    });
+
+
+    /* ======================================
+       INITIALIZATION
+    ====================================== */
+
+    console.log(
+        "🚀 Alok Kumar Premium Portfolio Loaded!"
+    );
+
 });
-
-
-/* ==========================================
-   14. INITIALIZATION COMPLETE
-========================================== */
-
-console.log("Alok Kumar Portfolio JavaScript Loaded Successfully!");
