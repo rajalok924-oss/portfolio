@@ -1499,3 +1499,295 @@ button[hidden] {
         transform: none;
     }
 }
+/* ==========================================
+   PREMIUM WELCOME POPUP
+========================================== */
+
+.welcome-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background: rgba(3, 8, 20, 0.82);
+
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+
+    animation: welcomeFade 0.5s ease both;
+}
+
+.welcome-overlay[hidden] {
+    display: none !important;
+}
+
+.welcome-modal {
+    position: relative;
+
+    width: min(570px, 100%);
+    max-height: min(90vh, 850px);
+
+    overflow-y: auto;
+
+    padding: 38px 32px;
+
+    text-align: center;
+
+    background: var(--bg-secondary);
+
+    border: 1px solid var(--primary);
+    border-radius: 25px;
+
+    box-shadow:
+        0 0 35px rgba(56, 189, 248, 0.2),
+        0 25px 80px rgba(0, 0, 0, 0.4);
+
+    animation: welcomeZoom 0.65s
+        cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Close Button */
+
+.welcome-close {
+    position: absolute;
+
+    top: 15px;
+    right: 15px;
+
+    width: 35px;
+    height: 35px;
+
+    border: 1px solid var(--border);
+    border-radius: 50%;
+
+    background: var(--card);
+    color: var(--text);
+
+    font-size: 17px;
+
+    transition: 0.3s;
+}
+
+.welcome-close:hover {
+    transform: rotate(90deg);
+    color: var(--primary);
+    border-color: var(--primary);
+}
+
+/* Animated Icon */
+
+.welcome-icon {
+    font-size: 55px;
+
+    margin-bottom: 15px;
+
+    animation: welcomeFloat 3s ease-in-out infinite;
+}
+
+/* Small Tag */
+
+.welcome-tag {
+    color: var(--primary);
+
+    font-size: 11px;
+    font-weight: 800;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 14px;
+}
+
+/* Heading */
+
+.welcome-modal h2 {
+    font-size: clamp(27px, 5vw, 36px);
+
+    font-weight: 900;
+    line-height: 1.3;
+
+    margin-bottom: 15px;
+}
+
+.welcome-modal h2 span {
+    display: block;
+
+    background: var(--gradient);
+
+    background-clip: text;
+    -webkit-background-clip: text;
+
+    color: transparent;
+}
+
+/* Description */
+
+.welcome-description {
+    color: var(--secondary);
+
+    font-size: 14px;
+    line-height: 1.8;
+
+    margin-bottom: 25px;
+}
+
+/* Technology Box */
+
+.welcome-tech,
+.welcome-summary,
+.welcome-tracking {
+    margin-bottom: 18px;
+    padding: 18px;
+
+    background: var(--card);
+
+    border: 1px solid var(--border);
+    border-radius: 15px;
+
+    text-align: left;
+
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.welcome-tech:hover,
+.welcome-summary:hover,
+.welcome-tracking:hover {
+    transform: translateY(-3px);
+    border-color: var(--primary);
+}
+
+.welcome-tech h3,
+.welcome-summary h3,
+.welcome-tracking h3 {
+    color: var(--primary);
+
+    font-size: 15px;
+
+    margin-bottom: 12px;
+}
+
+.welcome-summary p,
+.welcome-tracking p {
+    color: var(--secondary);
+
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* Technology Badges */
+
+.tech-badges {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 10px;
+}
+
+.tech-badges span {
+    padding: 8px 12px;
+
+    background: rgba(56, 189, 248, 0.08);
+
+    border: 1px solid var(--border);
+    border-radius: 20px;
+
+    color: var(--text);
+
+    font-size: 12px;
+    font-weight: 600;
+
+    transition: 0.3s;
+}
+
+.tech-badges span:hover {
+    transform: translateY(-4px);
+    border-color: var(--primary);
+    box-shadow: var(--glow);
+}
+
+/* Explore Button */
+
+.welcome-explore {
+    width: 100%;
+    margin-top: 10px;
+}
+
+/* Animations */
+
+@keyframes welcomeFade {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes welcomeZoom {
+    from {
+        opacity: 0;
+        transform: translateY(45px) scale(0.88);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes welcomeFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 480px) {
+
+    .welcome-overlay {
+        padding: 12px;
+    }
+
+    .welcome-modal {
+        padding: 32px 20px;
+        border-radius: 18px;
+    }
+
+    .welcome-icon {
+        font-size: 42px;
+    }
+
+    .welcome-modal h2 {
+        font-size: 27px;
+    }
+
+    .welcome-tech,
+    .welcome-summary,
+    .welcome-tracking {
+        padding: 14px;
+    }
+}
+
+/* Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .welcome-overlay,
+    .welcome-modal,
+    .welcome-icon {
+        animation: none !important;
+    }
+}
+
