@@ -2,22 +2,108 @@
 <html lang="en">
 
 <head>
+    <!-- Basic Settings -->
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Alok Kumar | Frontend Developer & Programmer</title>
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <!-- Advanced SEO -->
+    <title>Alok Kumar | Frontend Developer & CSE Student</title>
 
     <meta name="description"
-        content="Alok Kumar is a Computer Science Engineering student at LNCT Jabalpur and an aspiring Frontend Developer. Explore his technical skills, projects and education.">
+          content="Explore Alok Kumar's frontend developer portfolio featuring HTML, CSS, JavaScript, C++, DSA, web development projects, education and technical skills.">
 
     <meta name="author" content="Alok Kumar">
 
-    <meta name="theme-color" content="#080e1c">
+    <meta name="robots"
+          content="index, follow, max-image-preview:large">
 
+    <meta name="theme-color" content="#0b1120">
+
+    <!-- Canonical URL -->
     <link rel="canonical"
-        href="https://rajalok924-oss.github.io/portfolio/">
+          href="https://rajalok924-oss.github.io/portfolio/">
 
-    <link rel="stylesheet" href="personal.css">
+    <!-- Open Graph SEO -->
+    <meta property="og:type" content="website">
+
+    <meta property="og:site_name"
+          content="Alok Kumar Portfolio">
+
+    <meta property="og:title"
+          content="Alok Kumar | Frontend Developer Portfolio">
+
+    <meta property="og:description"
+          content="Explore Alok Kumar's frontend projects, programming skills, education and web development journey.">
+
+    <meta property="og:url"
+          content="https://rajalok924-oss.github.io/portfolio/">
+
+    <meta property="og:image"
+          content="https://rajalok924-oss.github.io/portfolio/alokk.jpeg">
+
+    <meta property="og:image:alt"
+          content="Alok Kumar Portfolio Profile Image">
+
+    <meta property="og:locale" content="en_IN">
+
+    <!-- Twitter / X Cards -->
+    <meta name="twitter:card"
+          content="summary_large_image">
+
+    <meta name="twitter:title"
+          content="Alok Kumar | Frontend Developer">
+
+    <meta name="twitter:description"
+          content="Discover frontend development projects, technical skills and education by Alok Kumar.">
+
+    <meta name="twitter:image"
+          content="https://rajalok924-oss.github.io/portfolio/alokk.jpeg">
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Person",
+          "@id": "https://rajalok924-oss.github.io/portfolio/#person",
+          "name": "Alok Kumar",
+          "url": "https://rajalok924-oss.github.io/portfolio/",
+          "image": "https://rajalok924-oss.github.io/portfolio/alokk.jpeg",
+          "description": "Computer Science Engineering student and aspiring Frontend Developer.",
+          "knowsAbout": [
+            "HTML5",
+            "CSS3",
+            "JavaScript",
+            "C Programming",
+            "C++",
+            "Data Structures and Algorithms",
+            "Web Development",
+            "Object-Oriented Programming",
+            "Database Management Systems",
+            "Operating Systems",
+            "Computer Networks"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://rajalok924-oss.github.io/portfolio/#website",
+          "url": "https://rajalok924-oss.github.io/portfolio/",
+          "name": "Alok Kumar Portfolio",
+          "description": "Personal portfolio of Alok Kumar showcasing frontend development projects, technical skills and education.",
+          "inLanguage": "en-IN",
+          "publisher": {
+            "@id": "https://rajalok924-oss.github.io/portfolio/#person"
+          }
+        }
+      ]
+    }
+    </script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="./personal.css">
 
     <!-- Google Analytics -->
     <script async
@@ -34,13 +120,13 @@
         gtag("js", new Date());
         gtag("config", "G-9SS5995KXT");
     </script>
+
+    <!-- JavaScript -->
+    <script src="./personal.js" defer></script>
+
 </head>
 
 <body>
-
-    <!-- Background Decoration -->
-    <div class="background-glow glow-one" aria-hidden="true"></div>
-    <div class="background-glow glow-two" aria-hidden="true"></div>
 
     <!-- Scroll Progress -->
     <div id="scrollProgress" class="scroll-progress"></div>
@@ -49,7 +135,7 @@
 
     <header class="header" id="header">
 
-        <nav class="navbar">
+        <nav class="navbar" aria-label="Main navigation">
 
             <a href="#home" class="logo">
                 Alok<span>.dev</span>
@@ -75,18 +161,19 @@
 
             <div class="nav-actions">
 
-                <button id="themeBtn"
+                <button
+                    id="themeBtn"
                     class="theme-btn"
                     type="button"
-                    aria-label="Switch theme"
-                    title="Change theme">
+                    aria-label="Switch theme">
                     🌙
                 </button>
 
-                <button id="menuBtn"
+                <button
+                    id="menuBtn"
                     class="menu-btn"
                     type="button"
-                    aria-label="Open navigation"
+                    aria-label="Open menu"
                     aria-expanded="false"
                     aria-controls="navLinks">
                     ☰
@@ -116,52 +203,53 @@
                 </p>
 
                 <h1 class="hero-name">
-                    <span class="name-first">Alok</span>
-                    <span class="name-last">Kumar</span>
+                    <span class="first-name">Alok</span>
+                    <span class="last-name">Kumar</span>
                 </h1>
 
                 <h2 class="hero-role">
-                    I'm a <span id="typing"></span><span class="typing-cursor">|</span>
+                    I'm a <span id="typing">Frontend Developer</span>
+                    <span class="typing-cursor">|</span>
                 </h2>
 
                 <p class="hero-description">
-                    A passionate Computer Science Engineering student
-                    at LNCT Jabalpur, focused on building modern,
-                    responsive and interactive web experiences.
-                    I enjoy programming, problem-solving and
-                    transforming creative ideas into functional websites.
+                    A Computer Science Engineering student at
+                    LNCT Jabalpur, passionate about building
+                    modern, responsive and interactive websites.
+
+                    I enjoy frontend development, programming,
+                    problem-solving and creating meaningful
+                    digital experiences.
                 </p>
 
                 <div class="hero-buttons">
 
                     <a href="#projects" class="btn btn-primary">
-                        Explore Projects
-                        <span aria-hidden="true">↗</span>
+                        Explore Projects ↗
                     </a>
 
                     <a href="file_000000002890920ba0f9e692e71fd9c0.png"
-                        class="btn btn-outline"
-                        download>
-                        Download Resume
-                        <span aria-hidden="true">↓</span>
+                       download
+                       class="btn btn-outline">
+                        Download Resume ↓
                     </a>
 
                 </div>
 
-                <div class="hero-highlights">
+                <div class="hero-stats">
 
-                    <div class="highlight-item">
+                    <div class="stat-item">
                         <strong>2024–2028</strong>
                         <span>B.Tech Journey</span>
                     </div>
 
-                    <div class="highlight-item">
-                        <strong>3</strong>
+                    <div class="stat-item">
+                        <strong>03</strong>
                         <span>Featured Projects</span>
                     </div>
 
-                    <div class="highlight-item">
-                        <strong>4</strong>
+                    <div class="stat-item">
+                        <strong>04</strong>
                         <span>Core CS Subjects</span>
                     </div>
 
@@ -169,38 +257,38 @@
 
             </div>
 
+            <!-- Professional Photo: No Rotating Badges -->
+
             <div class="hero-visual">
 
-                <div class="profile-orbit">
+                <div class="profile-card">
 
-                    <div class="orbit-ring orbit-ring-one"></div>
-                    <div class="orbit-ring orbit-ring-two"></div>
+                    <div class="profile-photo">
 
-                    <div class="profile-image-wrapper">
-                        <img src="alokk.jpeg"
-                            alt="Alok Kumar portfolio profile photograph"
-                            class="profile-image">
+                        <img
+                            src="./alokk.jpeg"
+                            alt="Alok Kumar frontend developer portfolio profile photograph"
+                            width="400"
+                            height="430"
+                            loading="eager"
+                            fetchpriority="high">
+
                     </div>
 
-                    <div class="floating-badge badge-html">
-                        &lt;HTML /&gt;
-                    </div>
+                    <div class="profile-caption">
 
-                    <div class="floating-badge badge-css">
-                        CSS3 ✨
-                    </div>
+                        <span class="profile-status"></span>
 
-                    <div class="floating-badge badge-js">
-                        JavaScript ⚡
+                        <div>
+                            <h3>Alok Kumar</h3>
+                            <p>Frontend Developer & Programmer</p>
+                        </div>
+
                     </div>
 
                 </div>
 
             </div>
-
-            <a href="#about" class="scroll-down">
-                Scroll to explore ↓
-            </a>
 
         </section>
 
@@ -224,7 +312,7 @@
 
             <div class="about-container">
 
-                <div class="about-content glass-card">
+                <article class="glass-card about-content">
 
                     <h3>
                         Building Ideas Into
@@ -232,35 +320,36 @@
                     </h3>
 
                     <p>
-                        Hello! I'm Alok Kumar, a B.Tech Computer Science
-                        and Engineering student at LNCT Jabalpur.
+                        Hello! I'm Alok Kumar, a B.Tech Computer
+                        Science and Engineering student at
+                        LNCT Jabalpur.
                     </p>
 
                     <p>
-                        My interests include frontend development,
+                        I'm passionate about frontend development,
                         programming, Data Structures and Algorithms,
-                        and fundamental computer science concepts.
+                        and core computer science fundamentals.
                     </p>
 
                     <p>
                         I enjoy developing responsive websites,
-                        improving user interfaces and strengthening
-                        my problem-solving abilities.
+                        improving user interfaces and solving
+                        programming challenges.
                     </p>
 
                     <p>
-                        My career goal is to become a skilled
+                        My career goal is to become a professional
                         Software Developer and contribute to
-                        meaningful technology projects.
+                        impactful technology projects.
                     </p>
 
                     <a href="#contact" class="btn btn-primary">
                         Let's Connect ↗
                     </a>
 
-                </div>
+                </article>
 
-                <div class="about-details glass-card">
+                <aside class="glass-card about-details">
 
                     <h3>Personal Information</h3>
 
@@ -290,16 +379,16 @@
                     </div>
 
                     <div class="info-row">
-                        <span>Current CGPA</span>
+                        <span>CGPA</span>
                         <strong>7.2</strong>
                     </div>
 
                     <div class="info-row">
-                        <span>Career Interest</span>
+                        <span>Interest</span>
                         <strong>Software Development</strong>
                     </div>
 
-                </div>
+                </aside>
 
             </div>
 
@@ -319,60 +408,60 @@
 
                 <p class="section-description">
                     Technologies and programming concepts
-                    I work with and continue to develop.
+                    I work with and continue to improve.
                 </p>
 
             </div>
 
             <div class="skills-container">
 
-                <div class="skill-card">
+                <article class="skill-card">
                     <div class="skill-icon">💻</div>
                     <h3>C Programming</h3>
                     <p>Programming Fundamentals</p>
-                </div>
+                </article>
 
-                <div class="skill-card">
+                <article class="skill-card">
                     <div class="skill-icon">⚡</div>
                     <h3>C++</h3>
                     <p>Object-Oriented Programming</p>
-                </div>
+                </article>
 
-                <div class="skill-card">
+                <article class="skill-card">
                     <div class="skill-icon">🧠</div>
                     <h3>DSA</h3>
                     <p>Data Structures & Algorithms</p>
-                </div>
+                </article>
 
-                <div class="skill-card">
+                <article class="skill-card">
                     <div class="skill-icon">🌐</div>
                     <h3>Web Development</h3>
-                    <p>Responsive Web Applications</p>
-                </div>
+                    <p>Responsive Websites</p>
+                </article>
 
-                <div class="skill-card">
+                <article class="skill-card">
                     <div class="skill-icon">🟠</div>
                     <h3>HTML5</h3>
                     <p>Semantic Web Structure</p>
-                </div>
+                </article>
 
-                <div class="skill-card">
+                <article class="skill-card">
                     <div class="skill-icon">🎨</div>
                     <h3>CSS3</h3>
-                    <p>Layouts, Styling & Animation</p>
-                </div>
+                    <p>Responsive Design & Animation</p>
+                </article>
 
-                <div class="skill-card">
+                <article class="skill-card">
                     <div class="skill-icon">🟨</div>
                     <h3>JavaScript</h3>
                     <p>Interactive Web Experiences</p>
-                </div>
+                </article>
 
-                <div class="skill-card">
+                <article class="skill-card">
                     <div class="skill-icon">🐘</div>
                     <h3>PHP</h3>
                     <p>Server-Side Programming</p>
-                </div>
+                </article>
 
             </div>
 
@@ -392,7 +481,7 @@
 
                 <p class="section-description">
                     Strong understanding of core Computer Science
-                    concepts with a focus on practical applications.
+                    concepts and their practical applications.
                 </p>
 
             </div>
@@ -422,7 +511,7 @@
                     </div>
 
                     <div class="core-footer">
-                        <span>Core Concept Knowledge</span>
+                        <span>Strong Conceptual Understanding</span>
                         <span>✓</span>
                     </div>
 
@@ -451,7 +540,7 @@
                     </div>
 
                     <div class="core-footer">
-                        <span>Core Concept Knowledge</span>
+                        <span>Strong Conceptual Understanding</span>
                         <span>✓</span>
                     </div>
 
@@ -480,7 +569,7 @@
                     </div>
 
                     <div class="core-footer">
-                        <span>Core Concept Knowledge</span>
+                        <span>Strong Conceptual Understanding</span>
                         <span>✓</span>
                     </div>
 
@@ -509,7 +598,7 @@
                     </div>
 
                     <div class="core-footer">
-                        <span>Core Concept Knowledge</span>
+                        <span>Strong Conceptual Understanding</span>
                         <span>✓</span>
                     </div>
 
@@ -542,13 +631,10 @@
                 <article class="education-card">
 
                     <div class="education-top">
-
-                        <div class="education-icon">🎓</div>
-
+                        <span class="education-icon">🎓</span>
                         <span class="education-badge pursuing">
                             Pursuing
                         </span>
-
                     </div>
 
                     <span class="education-year">2024–2028</span>
@@ -564,7 +650,7 @@
                     <div class="education-divider"></div>
 
                     <div class="education-info">
-                        <span>Current CGPA</span>
+                        <span>CGPA</span>
                         <strong>7.2</strong>
                     </div>
 
@@ -573,13 +659,10 @@
                 <article class="education-card">
 
                     <div class="education-top">
-
-                        <div class="education-icon">📘</div>
-
+                        <span class="education-icon">📘</span>
                         <span class="education-badge completed">
                             Completed
                         </span>
-
                     </div>
 
                     <span class="education-year">Class XII</span>
@@ -604,13 +687,10 @@
                 <article class="education-card">
 
                     <div class="education-top">
-
-                        <div class="education-icon">📗</div>
-
+                        <span class="education-icon">📗</span>
                         <span class="education-badge completed">
                             Completed
                         </span>
-
                     </div>
 
                     <span class="education-year">Class X</span>
@@ -649,8 +729,8 @@
                 </h2>
 
                 <p class="section-description">
-                    A collection of web development projects
-                    demonstrating my frontend development skills.
+                    Practical projects demonstrating my
+                    frontend development skills.
                 </p>
 
             </div>
@@ -667,9 +747,9 @@
                     <h3>Student Management System</h3>
 
                     <p>
-                        A frontend-based student management
-                        application designed to organize
-                        and manage student information.
+                        A frontend application designed
+                        to organize and manage student
+                        records and information.
                     </p>
 
                     <div class="project-tech">
@@ -679,9 +759,9 @@
                     </div>
 
                     <a href="./student-mangement.html"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="project-link">
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="project-link">
                         Live Demo <span>↗</span>
                     </a>
 
@@ -697,9 +777,9 @@
                     <h3>Online Examination System</h3>
 
                     <p>
-                        An interactive examination platform
-                        featuring quiz questions, a timer,
-                        answer selection and result display.
+                        An interactive online examination
+                        platform with quiz questions,
+                        timer and result display.
                     </p>
 
                     <div class="project-tech">
@@ -709,9 +789,9 @@
                     </div>
 
                     <a href="./exam.html"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="project-link">
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="project-link">
                         Live Demo <span>↗</span>
                     </a>
 
@@ -727,10 +807,10 @@
                     <h3>Personal Portfolio Website</h3>
 
                     <p>
-                        A responsive personal portfolio
-                        featuring animated sections,
-                        theme switching, a chatbot
-                        and interactive user experiences.
+                        A responsive developer portfolio
+                        showcasing technical skills,
+                        projects, education and
+                        interactive features.
                     </p>
 
                     <div class="project-tech">
@@ -801,35 +881,47 @@
                 <form id="contactForm" class="contact-form">
 
                     <div class="form-group">
+
                         <label for="name">Your Name</label>
-                        <input type="text"
+
+                        <input
+                            type="text"
                             id="name"
                             name="name"
                             placeholder="Enter your name"
                             autocomplete="name"
                             maxlength="100"
                             required>
+
                     </div>
 
                     <div class="form-group">
+
                         <label for="email">Email Address</label>
-                        <input type="email"
+
+                        <input
+                            type="email"
                             id="email"
                             name="email"
                             placeholder="Enter your email"
                             autocomplete="email"
                             maxlength="254"
                             required>
+
                     </div>
 
                     <div class="form-group">
+
                         <label for="message">Your Message</label>
-                        <textarea id="message"
+
+                        <textarea
+                            id="message"
                             name="message"
-                            rows="6"
+                            rows="5"
                             maxlength="3000"
                             placeholder="Write your message..."
                             required></textarea>
+
                     </div>
 
                     <button type="submit" class="btn btn-primary">
@@ -837,9 +929,9 @@
                     </button>
 
                     <p id="formStatus"
-                        class="form-status"
-                        role="status"
-                        aria-live="polite"></p>
+                       class="form-status"
+                       role="status"
+                       aria-live="polite"></p>
 
                 </form>
 
@@ -865,11 +957,14 @@
             </p>
 
             <div class="footer-links">
+
                 <a href="#home">Home</a>
+                <a href="#about">About</a>
                 <a href="#skills">Skills</a>
                 <a href="#education">Education</a>
                 <a href="#projects">Projects</a>
                 <a href="#contact">Contact</a>
+
             </div>
 
             <div class="footer-divider"></div>
@@ -889,7 +984,8 @@
 
     <!-- ================= BACK TO TOP ================= -->
 
-    <button id="backToTop"
+    <button
+        id="backToTop"
         class="back-to-top"
         type="button"
         aria-label="Back to top">
@@ -900,7 +996,8 @@
 
     <div class="chatbot">
 
-        <button id="chatToggle"
+        <button
+            id="chatToggle"
             class="chat-toggle"
             type="button"
             aria-label="Open portfolio assistant"
@@ -908,7 +1005,8 @@
             🤖
         </button>
 
-        <div id="chatBox"
+        <div
+            id="chatBox"
             class="chat-box"
             role="region"
             aria-label="Portfolio assistant"
@@ -921,7 +1019,8 @@
                     <span>Portfolio Information</span>
                 </div>
 
-                <button id="closeChat"
+                <button
+                    id="closeChat"
                     type="button"
                     aria-label="Close chatbot">
                     ✕
@@ -929,41 +1028,47 @@
 
             </div>
 
-            <div id="chatMessages"
+            <div
+                id="chatMessages"
                 class="chat-messages"
                 role="log"
-                aria-live="polite"
-                aria-relevant="additions text">
+                aria-live="polite">
 
                 <p class="bot-message">
-                    Hello! 👋 Welcome to Alok Kumar's
-                    portfolio. Ask me about his education,
-                    skills, projects or core subjects.
+                    Hello! 👋 Welcome to Alok Kumar's portfolio.
+                    Ask me about his education, skills,
+                    projects or core subjects.
                 </p>
 
             </div>
 
             <div class="quick-questions">
+
                 <button type="button" data-question="education">
                     Education
                 </button>
+
                 <button type="button" data-question="skills">
                     Skills
                 </button>
+
                 <button type="button" data-question="projects">
                     Projects
                 </button>
+
             </div>
 
             <form id="chatForm" class="chat-input">
 
-                <input type="text"
+                <input
+                    type="text"
                     id="chatInput"
                     placeholder="Ask a question..."
                     maxlength="250"
                     aria-label="Ask portfolio assistant">
 
-                <button id="sendChat"
+                <button
+                    id="sendChat"
                     type="submit"
                     aria-label="Send chat message">
                     ➤
@@ -977,17 +1082,20 @@
 
     <!-- ================= WELCOME POPUP ================= -->
 
-    <div id="welcomePopup"
+    <div
+        id="welcomePopup"
         class="welcome-overlay"
         hidden>
 
-        <div class="welcome-modal"
+        <div
+            class="welcome-modal"
             role="dialog"
             aria-modal="true"
             aria-labelledby="welcomeTitle"
             aria-describedby="welcomeDescription">
 
-            <button id="closeWelcome"
+            <button
+                id="closeWelcome"
                 class="welcome-close"
                 type="button"
                 aria-label="Close welcome popup">
@@ -1005,11 +1113,14 @@
                 <span>Alok's Portfolio</span>
             </h2>
 
-            <p id="welcomeDescription"
+            <p
+                id="welcomeDescription"
                 class="welcome-description">
-                Explore my coding journey, technical
-                skills, academic background and
-                interactive web development projects.
+
+                Explore my coding journey, technical skills,
+                academic background and interactive
+                web development projects.
+
             </p>
 
             <div class="welcome-tech">
@@ -1029,19 +1140,20 @@
                 <h3>🤖 Portfolio Summary</h3>
 
                 <p>
-                    Alok Kumar is a Computer Science
-                    Engineering student at LNCT Jabalpur,
-                    passionate about frontend development,
-                    programming and problem-solving.
+                    Alok Kumar is a Computer Science Engineering
+                    student at LNCT Jabalpur, passionate about
+                    frontend development, programming and
+                    problem-solving.
 
-                    His portfolio highlights technical
-                    skills, core CS subjects, education
-                    and practical web development projects.
+                    His portfolio highlights technical skills,
+                    core CS subjects, education and practical
+                    web development projects.
                 </p>
 
             </div>
 
-            <button id="explorePortfolio"
+            <button
+                id="explorePortfolio"
                 class="btn btn-primary welcome-explore"
                 type="button">
                 Explore My Portfolio →
@@ -1050,8 +1162,6 @@
         </div>
 
     </div>
-
-    <script src="personal.js" defer></script>
 
 </body>
 </html>
